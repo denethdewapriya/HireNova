@@ -1,0 +1,80 @@
+/* =====================================================
+   HIRENOVA — RO INTERVIEWS
+   Page styles. Shared theme lives in ro-common.css
+   ===================================================== */
+
+.interview-list { display: flex; flex-direction: column; gap: 10px; }
+.interview-list > .empty-state { padding: 44px 16px; }
+
+.iv-row {
+    display: grid;
+    grid-template-columns: 64px minmax(0, 1fr) auto;
+    align-items: center; gap: 16px;
+    padding: 14px 16px 14px 14px;
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    background: var(--surface);
+    transition: border-color .2s, box-shadow .2s, transform .2s, background .4s;
+}
+.iv-row:hover { border-color: #d9dde5; box-shadow: 0 10px 26px rgba(16, 24, 40, .06); }
+.iv-row.is-cancelled { background: var(--surface-2); }
+.iv-row.is-cancelled .iv-title strong { color: var(--text-2); text-decoration: line-through; text-decoration-color: rgba(0,0,0,.25); }
+.iv-row.is-new { background: var(--accent-50); border-color: var(--accent); }
+
+.iv-date {
+    width: 64px; height: 70px; border-radius: 14px;
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    background: linear-gradient(160deg, var(--accent-50), #e2f7f3);
+    color: var(--accent-700);
+    border: 1px solid var(--accent-100);
+}
+.iv-date.is-onsite { background: linear-gradient(160deg, var(--blue-50), #e2eafd); color: var(--blue); border-color: #d5e1fb; }
+.iv-date strong { font-size: 22px; font-weight: 800; line-height: 1.05; letter-spacing: -.02em; }
+.iv-date small { font-size: 10.5px; font-weight: 700; text-transform: uppercase; letter-spacing: .06em; opacity: .85; }
+
+.iv-main { min-width: 0; display: flex; flex-direction: column; gap: 3px; }
+.iv-title { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.iv-title strong { font-size: 15px; font-weight: 700; }
+.iv-sub { font-size: 12.5px; color: var(--muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.iv-meta { display: flex; flex-wrap: wrap; gap: 4px 16px; margin-top: 4px; }
+.iv-meta span { display: inline-flex; align-items: center; gap: 6px; font-size: 12.5px; color: var(--text-2); min-width: 0; }
+.iv-meta i { color: var(--muted); font-size: 12px; }
+.iv-meta a { color: var(--accent-700); font-weight: 600; }
+.iv-meta a:hover { text-decoration: underline; }
+.iv-meta a i { color: inherit; font-size: 10px; }
+
+/* Details */
+.iv-when {
+    display: flex; align-items: center; gap: 14px;
+    padding: 16px; border-radius: 14px;
+    background: linear-gradient(135deg, var(--accent-50), #fff);
+    border: 1px solid var(--accent-100);
+}
+.iv-when-icon { width: 44px; height: 44px; border-radius: 12px; display: grid; place-items: center; background: var(--accent-600); color: #fff; font-size: 17px; flex-shrink: 0; }
+.iv-when strong { display: block; font-size: 15px; }
+.iv-when span { font-size: 13px; color: var(--text-2); }
+.details-note a { color: inherit; text-decoration: underline; }
+
+/* Schedule form: type toggle */
+.type-toggle { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.type-option { position: relative; cursor: pointer; }
+.type-option input { position: absolute; opacity: 0; pointer-events: none; }
+.type-option span {
+    display: flex; align-items: center; justify-content: center; gap: 8px;
+    height: 46px; border-radius: 12px;
+    border: 1px solid var(--border); background: var(--surface);
+    font-size: 13.5px; font-weight: 600; color: var(--text-2);
+    transition: .2s;
+}
+.type-option:hover span { border-color: #cfd4dd; }
+.type-option input:checked + span { border-color: var(--accent-600); background: var(--accent-50); color: var(--accent-700); box-shadow: 0 0 0 3px rgba(20, 184, 166, .15); }
+.type-option input:focus-visible + span { outline: 2px solid var(--accent-600); outline-offset: 2px; }
+.field-hint a { color: var(--accent-700); font-weight: 600; text-decoration: underline; }
+
+@media (max-width: 640px) {
+    .iv-row { grid-template-columns: 54px minmax(0, 1fr); gap: 12px; padding: 12px; }
+    .iv-date { width: 54px; height: 62px; }
+    .iv-date strong { font-size: 19px; }
+    .iv-row .row-actions { grid-column: 1 / -1; justify-content: flex-end; border-top: 1px dashed var(--border); padding-top: 10px; }
+    .iv-sub { white-space: normal; }
+}

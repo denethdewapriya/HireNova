@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HireNova | Recruitment Requests</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+    <!-- Shared HireNova employer theme + page styles -->
+    <link rel="stylesheet" href="/css/employer-dashboard.css">
+    <link rel="stylesheet" href="/css/recruitment-requests.css">
+</head>
+
+<body>
+
+<!-- ======================= SIDEBAR ======================= -->
+<aside class="sidebar" id="sidebar">
+    <div class="brand">
+        <div class="brand-mark">H</div>
+        <div class="brand-text">Hire<span>Nova</span></div>
+        <button class="icon-btn sidebar-close" id="sidebar-close" type="button" aria-label="Close menu">
+            <i class="fa-solid fa-xmark"></i>
+        </button>
+    </div>
+
+    <p class="nav-label">Menu</p>
+
+    <nav class="sidebar-nav">
+        <a href="employer-dashboard.html" class="nav-item">
+            <i class="fa-solid fa-table-cells-large"></i><span>Dashboard</span>
+        </a>
+        <a href="recruitment-requests.html" class="nav-item active" aria-current="page">
+            <i class="fa-solid fa-briefcase"></i><span>Recruitment Requests</span>
+        </a>
+        <a href="recommended-candidates.html" class="nav-item">
+            <i class="fa-solid fa-user-group"></i><span>Recommended Candidates</span>
+            <span class="nav-badge" id="nav-candidate-badge" hidden>0</span>
+        </a>
+        <a href="employer-payments.html" class="nav-item">
+            <i class="fa-solid fa-receipt"></i><span>Payments</span>
+        </a>
+    </nav>
+
+    <div class="sidebar-bottom">
+        <a class="sidebar-account" href="employer-dashboard.html#profile">
+            <span class="avatar avatar-sm" id="sidebar-avatar">C</span>
+            <span class="sidebar-account-meta">
+                <strong id="sidebar-company-name">Loading…</strong>
+                <small id="sidebar-email"></small>
+            </span>
+        </a>
+        <button class="logout-btn" id="logout-btn" type="button">
+            <i class="fa-solid fa-arrow-right-from-bracket"></i><span>Log out</span>
+        </button>
+    </div>
+</aside>
+<div class="sidebar-backdrop" id="sidebar-backdrop"></div>
+
+
+<!-- ======================= MAIN ======================= -->
+<main class="main">
+
+    <header class="topbar">
+        <div class="topbar-left">
+            <button class="icon-btn menu-toggle" id="menu-toggle" type="button" aria-label="Open menu">
+                <i class="fa-solid fa-bars"></i>
+            </button>
+            <div>
+                <h1 class="page-title">Recruitment Requests</h1>
+                <p class="page-subtitle">Manage your company's recruitment requirements</p>
+            </div>
+        </div>
+
+        <div class="topbar-right">
+            <div class="notif-wrap">
+                <button class="icon-btn notif-btn" id="notification-btn" type="button"
+                        aria-label="Notifications" aria-expanded="false" aria-controls="notification-popup">
+                    <i class="fa-regular fa-bell"></i>
+                    <span class="notif-badge" id="notification-badge" hidden>0</span>
+                </button>
+                <div class="notif-popover" id="notification-popup" hidden>
+                    <div class="popover-head">
+                        <div>
+                            <h3>Notifications</h3>
+                            <span id="notification-summary">Loading…</span>
+                        </div>
+                        <button class="link-btn" id="mark-all-notifications" type="button">
+                            <i class="fa-solid fa-check-double"></i> Mark all read
+                        </button>
+                    </div>
+                    <div class="popover-list" id="popup-notification-list"></div>
+                    <a class="popover-foot" href="employer-dashboard.html#notifications">
+                        View all notifications <i class="fa-solid fa-arrow-right"></i>
+                    </a>
+                </div>
+            </div>
+
+            <a class="profile-btn" href="employer-dashboard.html#profile" aria-label="Open company profile">
+                <span class="avatar" id="top-avatar">C</span>
+                <span class="profile-meta">
+                    <strong id="top-company-name">Loading…</strong>
+                    <small>Employer</small>
+                </span>
+                <i class="fa-solid fa-chevron-down"></i>
+            </a>
+        </div>
+    </header>
+
+
+    <section class="content">
+
+        <div class="page-head">
+            <div>
+                <h2>Your recruitment requests</h2>
+                <p>Create, track and manage the roles you've asked HireNova to fill.</p>
+            </div>
+            <button class="btn btn-primary" id="new-request-btn" type="button">
+                <i class="fa-solid fa-plus"></i> New recruitment request
+            </button>
+        </div>
+
+        <!-- Stats (same numbers as the dashboard) -->
+        <div class="stats-grid">
+            <article class="stat-card">
+                <div class="stat-top">
+                    <span class="stat-label">Total requests</span>
+                    <span class="stat-icon tone-gold"><i class="fa-solid fa-briefcase"></i></span>
+                </div>
+                <strong class="stat-value" id="stat-total">0</strong>
+                <span class="stat-foot"><i class="fa-solid fa-crown" style="color:var(--gold-600)"></i><span id="stat-premium-foot">0 premium</span></span>
+            </article>
+            <article class="stat-card">
+                <div class="stat-top">
+                    <span class="stat-label">Active requests</span>
+                    <span class="stat-icon tone-blue"><i class="fa-solid fa-bolt"></i></span>
+                </div>
+                <strong class="stat-value" id="stat-active">0</strong>
+                <span class="stat-foot">Currently in progress</span>
+            </article>
+            <article class="stat-card">
+                <div class="stat-top">
+                    <span class="stat-label">Pending</span>
+                    <span class="stat-icon tone-amber"><i class="fa-solid fa-hourglass-half"></i></span>
+                </div>
+                <strong class="stat-value" id="stat-pending">0</strong>
+                <span class="stat-foot">Waiting for HireNova review</span>
+            </article>
+            <article class="stat-card">
+                <div class="stat-top">
+                    <span class="stat-label">Approved</span>
+                    <span class="stat-icon tone-green"><i class="fa-solid fa-circle-check"></i></span>
+                </div>
+                <strong class="stat-value" id="stat-approved">0</strong>
+                <span class="stat-foot">Approved by HireNova</span>
+            </article>
+        </div>
+
+        <!-- List -->
+        <article class="card">
+            <div class="toolbar">
+                <label class="search-box">
+                    <i class="fa-solid fa-magnifying-glass"></i>
+                    <input id="search-input" type="search" placeholder="Search job title, location or skills…" aria-label="Search requests">
+                </label>
+
+                <select id="sort-select" class="select-sm" aria-label="Sort requests">
+                    <option value="newest">Newest first</option>
+                    <option value="deadline">Deadline (soonest)</option>
+                    <option value="title">Job title (A–Z)</option>
+                </select>
+            </div>
+
+            <div class="filter-tabs" id="status-filters" role="tablist" aria-label="Filter by status"></div>
+
+            <div class="request-grid" id="request-grid"></div>
+        </article>
+    </section>
+</main>
+
+
+<!-- ======================= CREATE / EDIT MODAL ======================= -->
+<div class="layer" id="request-modal" aria-hidden="true">
+    <div class="modal modal-lg" role="dialog" aria-modal="true" aria-labelledby="request-modal-title">
+        <div class="modal-head">
+            <div>
+                <h2 id="request-modal-title">New recruitment request</h2>
+                <p>Tell us about the role you want to fill.</p>
+            </div>
+            <button class="icon-btn" type="button" data-close aria-label="Close"><i class="fa-solid fa-xmark"></i></button>
+        </div>
+
+        <form id="request-form" novalidate>
+            <input type="hidden" id="request-id">
+            <div class="modal-body">
+                <fieldset>
+                    <legend>Role</legend>
+                    <div class="form-grid">
+                        <label class="field full">
+                            <span>Job title <em>*</em></span>
+                            <input type="text" id="job-title" required maxlength="150" placeholder="e.g. Senior Software Engineer" data-autofocus>
+                        </label>
+                        <label class="field">
+                            <span>Vacancies <em>*</em></span>
+                            <input type="number" id="vacancies" min="1" step="1" required placeholder="1">
+                        </label>
+                        <label class="field">
+                            <span>Employment type</span>
+                            <select id="employment-type">
+                                <option value="">Select type</option>
+                                <option value="FULL_TIME">Full time</option>
+                                <option value="PART_TIME">Part time</option>
+                                <option value="CONTRACT">Contract</option>
+                                <option value="INTERNSHIP">Internship</option>
+                                <option value="TEMPORARY">Temporary</option>
+                            </select>
+                        </label>
+                        <label class="field">
+                            <span>Location</span>
+                            <input type="text" id="location" placeholder="e.g. Colombo / Remote">
+                        </label>
+                        <label class="field">
+                            <span>Application deadline</span>
+                            <input type="date" id="deadline">
+                        </label>
+                    </div>
+                </fieldset>
+
+                <fieldset>
+                    <legend>Requirements</legend>
+                    <div class="form-grid">
+                        <label class="field">
+                            <span>Experience required</span>
+                            <input type="text" id="experience" placeholder="e.g. 3+ years">
+                        </label>
+                        <label class="field">
+                            <span>Salary range</span>
+                            <input type="text" id="salary" placeholder="e.g. LKR 250,000 – 350,000">
+                        </label>
+                        <label class="field full">
+                            <span>Required skills</span>
+                            <textarea id="skills" rows="2" placeholder="Separate skills with commas: Java, Spring Boot, MySQL"></textarea>
+                        </label>
+                        <label class="field full">
+                            <span>Job description <em>*</em></span>
+                            <textarea id="description" rows="5" required placeholder="Responsibilities, team, and what success looks like…"></textarea>
+                        </label>
+                    </div>
+                </fieldset>
+
+                <div class="premium-note">
+                    <i class="fa-solid fa-crown"></i>
+                    <span>Want priority handling? Once HireNova approves this request, use <strong>Go premium</strong> on its card to add a premium package.</span>
+                </div>
+            </div>
+
+            <div class="modal-foot">
+                <button type="button" class="btn btn-light" data-close>Cancel</button>
+                <button type="submit" class="btn btn-primary" id="request-submit">
+                    <i class="fa-solid fa-check"></i> Save request
+                </button>
+            </div>
+        </form>
+    </div>
+</div>
+
+
+<!-- ======================= DETAILS MODAL ======================= -->
+<div class="layer" id="details-modal" aria-hidden="true">
+    <div class="modal modal-lg" role="dialog" aria-modal="true" aria-labelledby="details-title">
+        <div class="modal-head">
+            <div>
+                <span class="kicker" id="details-kicker">Request</span>
+                <h2 id="details-title">Request details</h2>
+                <div id="details-badges" class="badge-row"></div>
+            </div>
+            <button class="icon-btn" type="button" data-close aria-label="Close"><i class="fa-solid fa-xmark"></i></button>
+        </div>
+        <div class="modal-body" id="details-body"></div>
+        <div class="modal-foot" id="details-actions"></div>
+    </div>
+</div>
+
+
+<!-- ======================= PREMIUM PACKAGES MODAL ======================= -->
+<div class="layer" id="premium-modal" aria-hidden="true">
+    <div class="modal modal-lg" role="dialog" aria-modal="true" aria-labelledby="premium-title">
+        <div class="modal-head">
+            <div>
+                <span class="kicker">Premium</span>
+                <h2 id="premium-title">Choose a premium package</h2>
+                <p id="premium-subtitle">Boost this request with priority handling.</p>
+            </div>
+            <button class="icon-btn" type="button" data-close aria-label="Close"><i class="fa-solid fa-xmark"></i></button>
+        </div>
+        <div class="modal-body">
+            <div class="package-grid" id="package-list"></div>
+        </div>
+    </div>
+</div>
+
+
+<!-- ======================= CONFIRM DIALOG ======================= -->
+<div class="layer layer-top" id="confirm-modal" aria-hidden="true">
+    <div class="modal modal-sm" role="alertdialog" aria-modal="true" aria-labelledby="confirm-title" aria-describedby="confirm-message">
+        <div class="confirm-body">
+            <span class="confirm-icon"><i class="fa-solid fa-triangle-exclamation"></i></span>
+            <h2 id="confirm-title">Are you sure?</h2>
+            <p id="confirm-message"></p>
+        </div>
+        <div class="modal-foot">
+            <button type="button" class="btn btn-light" data-close>Cancel</button>
+            <button type="button" class="btn btn-danger" id="confirm-ok">Confirm</button>
+        </div>
+    </div>
+</div>
+
+<div class="toast-stack" id="toast-container" aria-live="polite"></div>
+
+<script src="/js/validators.js"></script>
+
+<script src="/js/employer-common.js"></script>
+<script src="/js/recruitment-requests.js"></script>
+<script src="/js/chatbot.js"></script>
+</body>
+</html>

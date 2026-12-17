@@ -1,0 +1,604 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HireNova | Employer Dashboard</title>
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <!-- Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+    <link rel="stylesheet" href="/css/employer-dashboard.css">
+</head>
+
+<body>
+
+<!-- ======================= SIDEBAR ======================= -->
+<aside class="sidebar" id="sidebar">
+
+    <div class="brand">
+        <div class="brand-mark">H</div>
+        <div class="brand-text">Hire<span>Nova</span></div>
+        <button class="icon-btn sidebar-close" id="sidebar-close" type="button" aria-label="Close menu">
+            <i class="fa-solid fa-xmark"></i>
+        </button>
+    </div>
+
+    <p class="nav-label">Menu</p>
+
+    <nav class="sidebar-nav">
+        <a href="#" class="nav-item active" aria-current="page">
+            <i class="fa-solid fa-table-cells-large"></i>
+            <span>Dashboard</span>
+        </a>
+        <a href="recruitment-requests.html" class="nav-item">
+            <i class="fa-solid fa-briefcase"></i>
+            <span>Recruitment Requests</span>
+        </a>
+        <a href="recommended-candidates.html" class="nav-item">
+            <i class="fa-solid fa-user-group"></i>
+            <span>Recommended Candidates</span>
+            <span class="nav-badge" id="nav-candidate-badge" hidden>0</span>
+        </a>
+        <a href="employer-payments.html" class="nav-item">
+            <i class="fa-solid fa-receipt"></i><span>Payments</span>
+        </a>
+    </nav>
+
+    <div class="sidebar-bottom">
+        <button class="sidebar-account" id="sidebar-account" type="button">
+            <span class="avatar avatar-sm" id="sidebar-avatar">C</span>
+            <span class="sidebar-account-meta">
+                <strong id="sidebar-company-name">Loading…</strong>
+                <small id="sidebar-email"></small>
+            </span>
+        </button>
+
+        <button class="logout-btn" id="logout-btn" type="button">
+            <i class="fa-solid fa-arrow-right-from-bracket"></i>
+            <span>Log out</span>
+        </button>
+    </div>
+</aside>
+
+<div class="sidebar-backdrop" id="sidebar-backdrop"></div>
+
+
+<!-- ======================= MAIN ======================= -->
+<main class="main">
+
+    <!-- Top bar -->
+    <header class="topbar">
+        <div class="topbar-left">
+            <button class="icon-btn menu-toggle" id="menu-toggle" type="button" aria-label="Open menu">
+                <i class="fa-solid fa-bars"></i>
+            </button>
+            <div>
+                <h1 class="page-title">Dashboard</h1>
+                <p class="page-subtitle" id="today-date"></p>
+            </div>
+        </div>
+
+        <div class="topbar-right">
+
+            <!-- Notifications -->
+            <div class="notif-wrap">
+                <button class="icon-btn notif-btn" id="notification-btn" type="button"
+                        aria-label="Notifications" aria-expanded="false" aria-controls="notification-popup">
+                    <i class="fa-regular fa-bell"></i>
+                    <span class="notif-badge" id="notification-badge" hidden>0</span>
+                </button>
+
+                <div class="notif-popover" id="notification-popup" hidden>
+                    <div class="popover-head">
+                        <div>
+                            <h3>Notifications</h3>
+                            <span id="notification-summary">Loading…</span>
+                        </div>
+                        <button class="link-btn" id="mark-all-notifications" type="button">
+                            <i class="fa-solid fa-check-double"></i> Mark all read
+                        </button>
+                    </div>
+
+                    <div class="popover-list" id="popup-notification-list"></div>
+
+                    <button class="popover-foot" id="view-all-notifications" type="button">
+                        View all notifications <i class="fa-solid fa-arrow-right"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Profile -->
+            <button class="profile-btn" id="profile-btn" type="button" aria-label="Open company profile">
+                <span class="avatar" id="top-avatar">C</span>
+                <span class="profile-meta">
+                    <strong id="top-company-name">Loading…</strong>
+                    <small>Employer</small>
+                </span>
+                <i class="fa-solid fa-chevron-down"></i>
+            </button>
+        </div>
+    </header>
+
+
+    <!-- Content -->
+    <section class="content">
+
+        <!-- Hero -->
+        <div class="hero">
+            <div class="hero-text">
+                <span class="hero-eyebrow"><span id="greeting">Welcome back</span> 👋</span>
+                <h2 id="welcome-company-name" class="is-loading">Loading…</h2>
+                <p>Manage your recruitment activities and track your hiring progress.</p>
+            </div>
+            <div class="hero-actions">
+                <a href="recommended-candidates.html" class="btn btn-glass">
+                    <i class="fa-solid fa-user-group"></i> View candidates
+                </a>
+                <a href="recruitment-requests.html?new=1" class="btn btn-primary">
+                    <i class="fa-solid fa-plus"></i> New recruitment request
+                </a>
+            </div>
+        </div>
+
+
+        <!-- Stats -->
+        <div class="stats-grid">
+            <article class="stat-card">
+                <div class="stat-top">
+                    <span class="stat-label">Total requests</span>
+                    <span class="stat-icon tone-gold"><i class="fa-solid fa-briefcase"></i></span>
+                </div>
+                <strong class="stat-value" id="total-requests">00</strong>
+                <span class="stat-foot">All recruitment requests</span>
+            </article>
+
+            <article class="stat-card">
+                <div class="stat-top">
+                    <span class="stat-label">Active requests</span>
+                    <span class="stat-icon tone-blue"><i class="fa-solid fa-bolt"></i></span>
+                </div>
+                <strong class="stat-value" id="active-requests">00</strong>
+                <span class="stat-foot">Currently in progress</span>
+            </article>
+
+            <article class="stat-card">
+                <div class="stat-top">
+                    <span class="stat-label">Recommended</span>
+                    <span class="stat-icon tone-violet"><i class="fa-solid fa-user-check"></i></span>
+                </div>
+                <strong class="stat-value" id="recommended-count">00</strong>
+                <span class="stat-foot">Awaiting your decision</span>
+            </article>
+
+            <article class="stat-card">
+                <div class="stat-top">
+                    <span class="stat-label">Premium requests</span>
+                    <span class="stat-icon tone-green"><i class="fa-solid fa-crown"></i></span>
+                </div>
+                <strong class="stat-value" id="premium-request-count">0</strong>
+                <span class="stat-foot"><span class="live-dot"></span><span id="active-premium-count">0 active</span></span>
+            </article>
+        </div>
+
+
+        <!-- Row: status + notifications -->
+        <div class="grid-2">
+
+            <article class="card">
+                <div class="card-head">
+                    <div>
+                        <h3>Request status</h3>
+                        <p>Overview of all your recruitment requests</p>
+                    </div>
+                    <a href="recruitment-requests.html" class="link-btn">Manage <i class="fa-solid fa-arrow-right"></i></a>
+                </div>
+
+                <div class="status-body">
+                    <div class="donut">
+                        <svg viewBox="0 0 42 42" aria-hidden="true">
+                            <circle class="donut-track" cx="21" cy="21" r="15.9155"></circle>
+                            <circle class="donut-seg seg-approved" id="donut-approved" cx="21" cy="21" r="15.9155"></circle>
+                            <circle class="donut-seg seg-pending" id="donut-pending" cx="21" cy="21" r="15.9155"></circle>
+                            <circle class="donut-seg seg-rejected" id="donut-rejected" cx="21" cy="21" r="15.9155"></circle>
+                        </svg>
+                        <div class="donut-center">
+                            <strong id="chart-total">00</strong>
+                            <span>Total</span>
+                        </div>
+                    </div>
+
+                    <div class="legend">
+                        <div class="legend-row">
+                            <div class="legend-top">
+                                <span class="legend-name"><i class="dot bg-green"></i>Approved</span>
+                                <span class="legend-count" id="approved-count">0 Requests</span>
+                            </div>
+                            <div class="bar"><span class="bar-fill bg-green" id="approved-bar"></span></div>
+                        </div>
+                        <div class="legend-row">
+                            <div class="legend-top">
+                                <span class="legend-name"><i class="dot bg-amber"></i>Pending</span>
+                                <span class="legend-count" id="pending-count">0 Requests</span>
+                            </div>
+                            <div class="bar"><span class="bar-fill bg-amber" id="pending-bar"></span></div>
+                        </div>
+                        <div class="legend-row">
+                            <div class="legend-top">
+                                <span class="legend-name"><i class="dot bg-red"></i>Rejected / cancelled</span>
+                                <span class="legend-count" id="rejected-count">0 Requests</span>
+                            </div>
+                            <div class="bar"><span class="bar-fill bg-red" id="rejected-bar"></span></div>
+                        </div>
+                    </div>
+                </div>
+            </article>
+
+            <article class="card">
+                <div class="card-head">
+                    <div>
+                        <h3>Recent notifications</h3>
+                        <p>Latest updates on your account</p>
+                    </div>
+                    <button class="link-btn" id="recent-view-all" type="button">View all <i class="fa-solid fa-arrow-right"></i></button>
+                </div>
+                <div class="feed" id="recent-notification-list"></div>
+            </article>
+        </div>
+
+
+        <!-- Row: candidates + quick actions -->
+        <div class="grid-2 grid-wide">
+
+            <article class="card">
+                <div class="card-head">
+                    <div>
+                        <h3>Recommended candidates</h3>
+                        <p>Candidates recommended for your recruitment requests</p>
+                    </div>
+                    <a href="recommended-candidates.html" class="link-btn">View all <i class="fa-solid fa-arrow-right"></i></a>
+                </div>
+                <div class="candidate-list" id="candidate-list"></div>
+            </article>
+
+            <article class="card">
+                <div class="card-head">
+                    <div>
+                        <h3>Quick actions</h3>
+                        <p>Jump straight to common tasks</p>
+                    </div>
+                </div>
+
+                <div class="quick-actions">
+                    <a class="quick-action" href="recruitment-requests.html?new=1">
+                        <span class="qa-icon tone-gold"><i class="fa-solid fa-plus"></i></span>
+                        <span class="qa-text"><strong>New request</strong><small>Create a recruitment request</small></span>
+                        <i class="fa-solid fa-chevron-right"></i>
+                    </a>
+                    <a class="quick-action" href="recommended-candidates.html">
+                        <span class="qa-icon tone-violet"><i class="fa-solid fa-users"></i></span>
+                        <span class="qa-text"><strong>View candidates</strong><small>Review recommendations</small></span>
+                        <i class="fa-solid fa-chevron-right"></i>
+                    </a>
+                    <a class="quick-action" href="recruitment-requests.html">
+                        <span class="qa-icon tone-blue"><i class="fa-solid fa-file-lines"></i></span>
+                        <span class="qa-text"><strong>Recruitment requests</strong><small>Manage your requests</small></span>
+                        <i class="fa-solid fa-chevron-right"></i>
+                    </a>
+                    <button class="quick-action" id="quick-profile" type="button">
+                        <span class="qa-icon tone-green"><i class="fa-solid fa-building"></i></span>
+                        <span class="qa-text"><strong>Company profile</strong><small>Details &amp; documents</small></span>
+                        <i class="fa-solid fa-chevron-right"></i>
+                    </button>
+                </div>
+            </article>
+        </div>
+
+    </section>
+</main>
+
+
+<!-- ======================= PROFILE DRAWER ======================= -->
+<div class="layer layer-drawer" id="profile-drawer" aria-hidden="true">
+    <aside class="drawer" role="dialog" aria-modal="true" aria-labelledby="profile-header-company">
+
+        <div class="drawer-head">
+            <button class="icon-btn icon-btn-dark close-btn" type="button" data-close aria-label="Close">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+            <div class="drawer-identity">
+                <span class="avatar avatar-xl" id="profile-avatar">C</span>
+                <div>
+                    <h2 id="profile-header-company">Loading…</h2>
+                    <p id="profile-header-email">Loading…</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="tabs" role="tablist">
+            <button class="tab is-active" type="button" role="tab" data-tab="company" aria-selected="true">
+                <i class="fa-solid fa-building"></i> Company
+            </button>
+            <button class="tab" type="button" role="tab" data-tab="documents" aria-selected="false">
+                <i class="fa-solid fa-folder-open"></i> Documents <span class="tab-count" id="document-count">0</span>
+            </button>
+        </div>
+
+        <div class="drawer-body">
+
+            <!-- Company tab -->
+            <div class="tab-panel" id="tab-company">
+
+                <section class="panel-section">
+                    <h4 class="section-label">Employer account</h4>
+                    <div class="info-grid">
+                        <div class="info"><span>Employer ID</span><strong id="profile-employer-id">—</strong></div>
+                        <div class="info"><span>Contact number</span><strong id="profile-employer-contact">—</strong></div>
+                        <div class="info info-full"><span>Login email</span><strong id="profile-employer-email">—</strong></div>
+                    </div>
+                </section>
+
+                <section class="panel-section">
+                    <div class="section-head">
+                        <h4 class="section-label">Company profile</h4>
+                        <button class="btn btn-soft btn-sm" id="edit-company-profile-btn" type="button">
+                            <i class="fa-solid fa-pen"></i> <span>Edit</span>
+                        </button>
+                    </div>
+
+                    <div class="empty-state" id="company-empty" hidden>
+                        <span class="empty-icon"><i class="fa-regular fa-building"></i></span>
+                        <strong>No company profile</strong>
+                        <span id="company-empty-text">Add your company details so candidates know who you are.</span>
+                    </div>
+
+                    <div id="company-details">
+                        <div class="info-grid">
+                            <div class="info"><span>Company name</span><strong id="company-profile-name">—</strong></div>
+                            <div class="info"><span>BRN</span><strong id="company-profile-brn">—</strong></div>
+                            <div class="info"><span>Organization type</span><strong id="company-profile-organization">—</strong></div>
+                            <div class="info"><span>Industry</span><strong id="company-profile-industry">—</strong></div>
+                            <div class="info info-full"><span>Description</span><strong id="company-profile-description" class="text-long">—</strong></div>
+                            <div class="info info-full"><span>Website</span><strong id="company-profile-website">—</strong></div>
+                        </div>
+
+                        <h4 class="section-label mt">Location</h4>
+                        <div class="info-grid">
+                            <div class="info"><span>Country</span><strong id="company-profile-country">—</strong></div>
+                            <div class="info"><span>Province</span><strong id="company-profile-province">—</strong></div>
+                            <div class="info"><span>District</span><strong id="company-profile-district">—</strong></div>
+                            <div class="info"><span>City</span><strong id="company-profile-city">—</strong></div>
+                            <div class="info info-full"><span>Address</span><strong id="company-profile-address">—</strong></div>
+                        </div>
+
+                        <h4 class="section-label mt">Contact person</h4>
+                        <div class="info-grid">
+                            <div class="info"><span>Name</span><strong id="company-profile-contact-person">—</strong></div>
+                            <div class="info"><span>Designation</span><strong id="company-profile-designation">—</strong></div>
+                            <div class="info"><span>Email</span><strong id="company-profile-contact-email">—</strong></div>
+                            <div class="info"><span>Phone</span><strong id="company-profile-contact-phone">—</strong></div>
+                        </div>
+
+                        <div class="danger-zone">
+                            <div>
+                                <strong>Delete company profile</strong>
+                                <span>Your employer account stays active.</span>
+                            </div>
+                            <button class="btn btn-danger-soft btn-sm" id="delete-company-profile-btn" type="button">
+                                <i class="fa-solid fa-trash"></i> Delete
+                            </button>
+                        </div>
+                    </div>
+                </section>
+            </div>
+
+            <!-- Documents tab -->
+            <div class="tab-panel" id="tab-documents" hidden>
+                <section class="panel-section">
+                    <div class="section-head">
+                        <h4 class="section-label">Company documents</h4>
+                        <button class="btn btn-primary btn-sm" id="add-document-btn" type="button">
+                            <i class="fa-solid fa-plus"></i> Add document
+                        </button>
+                    </div>
+                    <div class="document-list" id="document-list"></div>
+                </section>
+            </div>
+        </div>
+    </aside>
+</div>
+
+
+<!-- ======================= EDIT COMPANY PROFILE MODAL ======================= -->
+<div class="layer" id="company-profile-modal" aria-hidden="true">
+    <div class="modal modal-lg" role="dialog" aria-modal="true" aria-labelledby="company-modal-title">
+        <div class="modal-head">
+            <div>
+                <h2 id="company-modal-title">Edit company profile</h2>
+                <p>Update your company information</p>
+            </div>
+            <button class="icon-btn" type="button" data-close aria-label="Close"><i class="fa-solid fa-xmark"></i></button>
+        </div>
+
+        <form id="company-profile-form" novalidate>
+            <div class="modal-body">
+                <fieldset>
+                    <legend>Company</legend>
+                    <div class="form-grid">
+                        <label class="field">
+                            <span>Company name <em>*</em></span>
+                            <input type="text" id="edit-company-name" required data-autofocus>
+                        </label>
+                        <label class="field">
+                            <span>BRN</span>
+                            <input type="text" id="edit-company-brn">
+                        </label>
+                        <label class="field">
+                            <span>Organization type</span>
+                            <input type="text" id="edit-company-organization" list="organization-types">
+                        </label>
+                        <label class="field">
+                            <span>Industry</span>
+                            <select id="edit-company-industry">
+                                <option value="">Select industry</option>
+                            </select>
+                        </label>
+                        <label class="field full">
+                            <span>Description</span>
+                            <textarea id="edit-company-description" rows="4"></textarea>
+                        </label>
+                        <label class="field full">
+                            <span>Website</span>
+                            <input type="text" id="edit-company-website" placeholder="https://example.com">
+                        </label>
+                    </div>
+                </fieldset>
+
+                <fieldset>
+                    <legend>Location</legend>
+                    <div class="form-grid">
+                        <label class="field"><span>Country</span><input type="text" id="edit-company-country"></label>
+                        <label class="field"><span>Province</span><input type="text" id="edit-company-province"></label>
+                        <label class="field"><span>District</span><input type="text" id="edit-company-district"></label>
+                        <label class="field"><span>City</span><input type="text" id="edit-company-city"></label>
+                        <label class="field full"><span>Address</span><input type="text" id="edit-company-address"></label>
+                    </div>
+                </fieldset>
+
+                <fieldset>
+                    <legend>Contact person</legend>
+                    <div class="form-grid">
+                        <label class="field"><span>Name</span><input type="text" id="edit-company-contact-person"></label>
+                        <label class="field"><span>Designation</span><input type="text" id="edit-company-designation"></label>
+                        <label class="field"><span>Email</span><input type="email" id="edit-company-contact-email"></label>
+                        <label class="field"><span>Phone</span><input type="tel" id="edit-company-contact-phone"></label>
+                    </div>
+                </fieldset>
+            </div>
+
+            <div class="modal-foot">
+                <button type="button" class="btn btn-light" data-close>Cancel</button>
+                <button type="submit" class="btn btn-primary" id="company-profile-submit">
+                    <i class="fa-solid fa-check"></i> Save changes
+                </button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<datalist id="organization-types">
+    <option value="Private Limited"></option>
+    <option value="Public Limited"></option>
+    <option value="Sole Proprietorship"></option>
+    <option value="Partnership"></option>
+    <option value="Government"></option>
+    <option value="Non-profit"></option>
+</datalist>
+
+
+<!-- ======================= DOCUMENT MODAL ======================= -->
+<div class="layer" id="document-modal" aria-hidden="true">
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="document-modal-title">
+        <div class="modal-head">
+            <div>
+                <h2 id="document-modal-title">Add company document</h2>
+                <p>Share a link to the document</p>
+            </div>
+            <button class="icon-btn" type="button" data-close aria-label="Close"><i class="fa-solid fa-xmark"></i></button>
+        </div>
+
+        <form id="document-form" novalidate>
+            <input type="hidden" id="edit-document-id">
+            <div class="modal-body">
+                <div class="form-grid">
+                    <label class="field full">
+                        <span>Document name <em>*</em></span>
+                        <input type="text" id="document-name-input" required data-autofocus>
+                    </label>
+                    <label class="field full">
+                        <span>Document type <em>*</em></span>
+                        <input type="text" id="document-type-input" list="document-types" required placeholder="e.g. PDF, Business Registration">
+                    </label>
+                    <label class="field full">
+                        <span>Document URL <em>*</em></span>
+                        <input type="url" id="document-url-input" placeholder="https://…" required>
+                    </label>
+                </div>
+            </div>
+            <div class="modal-foot">
+                <button type="button" class="btn btn-light" data-close>Cancel</button>
+                <button type="submit" class="btn btn-primary" id="document-submit">
+                    <i class="fa-solid fa-check"></i> Save document
+                </button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<datalist id="document-types">
+    <option value="PDF"></option>
+    <option value="Business Registration"></option>
+    <option value="Tax Certificate"></option>
+    <option value="Company Profile"></option>
+    <option value="Word Document"></option>
+    <option value="Excel Sheet"></option>
+</datalist>
+
+
+<!-- ======================= ALL NOTIFICATIONS MODAL ======================= -->
+<div class="layer" id="all-notifications-overlay" aria-hidden="true">
+    <div class="modal modal-lg modal-tall" role="dialog" aria-modal="true" aria-labelledby="all-notifications-title">
+        <div class="modal-head">
+            <div>
+                <span class="kicker">HireNova</span>
+                <h2 id="all-notifications-title">All notifications</h2>
+                <p id="all-notifications-summary">Loading…</p>
+            </div>
+            <div class="head-actions">
+                <button class="btn btn-soft btn-sm" id="all-mark-read-btn" type="button">
+                    <i class="fa-solid fa-check-double"></i> Mark all read
+                </button>
+                <button class="icon-btn" type="button" data-close aria-label="Close"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+        </div>
+
+        <div class="segmented" id="notification-filters">
+            <button type="button" class="is-active" data-filter="all">All</button>
+            <button type="button" data-filter="unread">Unread</button>
+        </div>
+
+        <div class="modal-body notif-full-list" id="all-notifications-list"></div>
+    </div>
+</div>
+
+
+<!-- ======================= CONFIRM DIALOG ======================= -->
+<div class="layer layer-top" id="confirm-modal" aria-hidden="true">
+    <div class="modal modal-sm" role="alertdialog" aria-modal="true" aria-labelledby="confirm-title" aria-describedby="confirm-message">
+        <div class="confirm-body">
+            <span class="confirm-icon"><i class="fa-solid fa-triangle-exclamation"></i></span>
+            <h2 id="confirm-title">Are you sure?</h2>
+            <p id="confirm-message"></p>
+        </div>
+        <div class="modal-foot">
+            <button type="button" class="btn btn-light" data-close>Cancel</button>
+            <button type="button" class="btn btn-danger" id="confirm-ok">Confirm</button>
+        </div>
+    </div>
+</div>
+
+
+<!-- Toasts -->
+<div class="toast-stack" id="toast-container" aria-live="polite"></div>
+
+<script src="/js/validators.js"></script>
+
+<script src="/js/employer-dashboard.js"></script>
+<script src="/js/chatbot.js"></script>
+</body>
+</html>

@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Profile | HireNova</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+    <!-- Shared HireNova Interviewer theme + page styles -->
+    <link rel="stylesheet" href="css/interviewer-common.css">
+    <link rel="stylesheet" href="css/interviewer-profile.css">
+</head>
+
+<body class="interviewer">
+
+<!-- ======================= SIDEBAR ======================= -->
+<aside class="sidebar" id="sidebar">
+    <div class="brand">
+        <div class="brand-mark">H</div>
+        <div class="brand-text">Hire<span>Nova</span></div>
+        <button class="icon-btn sidebar-close" id="sidebar-close" type="button" aria-label="Close menu">
+            <i class="fa-solid fa-xmark"></i>
+        </button>
+    </div>
+
+    <p class="nav-label">Interviewer</p>
+
+    <nav class="sidebar-nav">
+        <a href="interviewer-dashboard.html" class="nav-item">
+            <i class="fa-solid fa-table-cells-large"></i><span>Dashboard</span>
+        </a>
+        <a href="interviewer-interviews.html" class="nav-item">
+            <i class="fa-solid fa-calendar-check"></i><span>My Interviews</span>
+        </a>
+        <a href="interviewer-feedback.html" class="nav-item">
+            <i class="fa-solid fa-comment-dots"></i><span>Interview Feedback</span>
+            <span class="nav-badge" id="nav-feedback-badge" hidden title="Completed interviews waiting for feedback">0</span>
+        </a>
+        <a href="interviewer-profile.html" class="nav-item active" aria-current="page">
+            <i class="fa-solid fa-user"></i><span>My Profile</span>
+        </a>
+    </nav>
+
+    <div class="sidebar-bottom">
+        <a class="sidebar-account" href="interviewer-profile.html">
+            <span class="avatar avatar-sm" id="sidebar-avatar">IV</span>
+            <span class="sidebar-account-meta">
+                <strong id="sidebar-user-name">Interviewer</strong>
+                <small id="sidebar-email"></small>
+            </span>
+        </a>
+        <button class="logout-btn" id="logout-btn" type="button">
+            <i class="fa-solid fa-arrow-right-from-bracket"></i><span>Log out</span>
+        </button>
+    </div>
+</aside>
+<div class="sidebar-backdrop" id="sidebar-backdrop"></div>
+
+<!-- ======================= MAIN ======================= -->
+<main class="main">
+
+    <header class="topbar">
+        <div class="topbar-left">
+            <button class="icon-btn menu-toggle" id="menu-toggle" type="button" aria-label="Open menu">
+                <i class="fa-solid fa-bars"></i>
+            </button>
+            <div>
+                <h1 class="page-title">My Profile</h1>
+                <p class="page-subtitle">Your interviewer account</p>
+            </div>
+        </div>
+
+        <div class="topbar-right">
+            <div class="notif-wrap">
+                <button class="icon-btn notif-btn" id="notification-btn" type="button"
+                        aria-label="Notifications" aria-expanded="false" aria-controls="notification-popup">
+                    <i class="fa-regular fa-bell"></i>
+                    <span class="notif-badge" id="notification-badge" hidden>0</span>
+                </button>
+                <div class="notif-popover" id="notification-popup" hidden>
+                    <div class="popover-head">
+                        <div>
+                            <h3>Notifications</h3>
+                            <span id="notification-summary">Loading…</span>
+                        </div>
+                        <button class="link-btn" id="mark-all-notifications" type="button">
+                            <i class="fa-solid fa-check-double"></i> Mark all read
+                        </button>
+                    </div>
+                    <div class="popover-list" id="popup-notification-list"></div>
+                    <button class="popover-foot" type="button" data-open-notifications>
+                        View all notifications <i class="fa-solid fa-arrow-right"></i>
+                    </button>
+                </div>
+            </div>
+
+            <a class="profile-btn" href="interviewer-profile.html" aria-label="Open my profile">
+                <span class="avatar" id="top-avatar">IV</span>
+                <span class="profile-meta">
+                    <strong id="top-user-name">Interviewer</strong>
+                    <small>Interviewer</small>
+                </span>
+                <i class="fa-solid fa-chevron-right"></i>
+            </a>
+        </div>
+    </header>
+
+    <section class="content">
+        <div class="profile-hero" id="profile-hero">
+            <span class="avatar avatar-xl" id="profile-avatar">IV</span>
+            <div class="profile-hero-text">
+                <span class="kicker">Interviewer</span>
+                <h2 id="profile-name">Loading…</h2>
+                <p id="profile-email-line"></p>
+                <div class="badge-row" id="profile-badges"></div>
+            </div>
+        </div>
+
+        <div class="profile-error" id="profile-error" hidden></div>
+
+        <div class="stats-grid">
+            <article class="stat-card">
+                <div class="stat-top">
+                    <span class="stat-label">Interviews</span>
+                    <span class="stat-icon tone-accent"><i class="fa-solid fa-calendar"></i></span>
+                </div>
+                <strong class="stat-value" id="stat-total">0</strong>
+                <span class="stat-foot">Assigned to you</span>
+            </article>
+            <article class="stat-card">
+                <div class="stat-top">
+                    <span class="stat-label">Completed</span>
+                    <span class="stat-icon tone-green"><i class="fa-solid fa-circle-check"></i></span>
+                </div>
+                <strong class="stat-value" id="stat-completed">0</strong>
+                <span class="stat-foot">Finished interviews</span>
+            </article>
+            <article class="stat-card">
+                <div class="stat-top">
+                    <span class="stat-label">Feedback given</span>
+                    <span class="stat-icon tone-blue"><i class="fa-solid fa-comment-dots"></i></span>
+                </div>
+                <strong class="stat-value" id="stat-feedback">0</strong>
+                <span class="stat-foot">Candidates rated</span>
+            </article>
+            <article class="stat-card">
+                <div class="stat-top">
+                    <span class="stat-label">Average rating</span>
+                    <span class="stat-icon tone-amber"><i class="fa-solid fa-star"></i></span>
+                </div>
+                <strong class="stat-value" id="stat-average">0</strong>
+                <span class="stat-foot">Out of 5</span>
+            </article>
+        </div>
+
+        <div class="grid-2 grid-wide">
+            <article class="card">
+                <div class="card-head">
+                    <div>
+                        <h3>Personal information</h3>
+                        <p>Your details as registered with HireNova</p>
+                    </div>
+                </div>
+                <div class="info-grid" id="profile-info"><div class="skel"><div class="skel-circle"></div><div class="skel-lines"><div class="skel-line w60"></div><div class="skel-line w40"></div></div></div><div class="skel"><div class="skel-circle"></div><div class="skel-lines"><div class="skel-line w60"></div><div class="skel-line w40"></div></div></div><div class="skel"><div class="skel-circle"></div><div class="skel-lines"><div class="skel-line w60"></div><div class="skel-line w40"></div></div></div></div>
+                <div class="details-note">
+                    <i class="fa-solid fa-circle-info"></i>
+                    <span>Need to change your details? Please contact a HireNova administrator.</span>
+                </div>
+            </article>
+
+            <article class="card">
+                <div class="card-head">
+                    <div>
+                        <h3>Account</h3>
+                        <p>Access and sign-in</p>
+                    </div>
+                </div>
+                <div class="account-list" id="account-list"><div class="skel"><div class="skel-circle"></div><div class="skel-lines"><div class="skel-line w60"></div><div class="skel-line w40"></div></div></div><div class="skel"><div class="skel-circle"></div><div class="skel-lines"><div class="skel-line w60"></div><div class="skel-line w40"></div></div></div><div class="skel"><div class="skel-circle"></div><div class="skel-lines"><div class="skel-line w60"></div><div class="skel-line w40"></div></div></div></div>
+                <div class="quick-actions" style="margin-top:16px">
+                    <a class="quick-action" href="interviewer-interviews.html?status=UPCOMING">
+                        <span class="qa-icon tone-accent"><i class="fa-solid fa-calendar-check"></i></span>
+                        <span class="qa-text"><strong>My schedule</strong><small>Upcoming interviews</small></span>
+                        <i class="fa-solid fa-chevron-right"></i>
+                    </a>
+                    <a class="quick-action" href="interviewer-feedback.html">
+                        <span class="qa-icon tone-amber"><i class="fa-solid fa-comment-dots"></i></span>
+                        <span class="qa-text"><strong>My feedback</strong><small>View, edit or delete</small></span>
+                        <i class="fa-solid fa-chevron-right"></i>
+                    </a>
+                </div>
+            </article>
+        </div>
+    </section>
+</main>
+
+<!-- ======================= ALL NOTIFICATIONS ======================= -->
+<div class="layer" id="all-notifications-modal" aria-hidden="true">
+    <div class="modal modal-lg modal-tall" role="dialog" aria-modal="true" aria-labelledby="all-notif-title">
+        <div class="modal-head">
+            <div>
+                <span class="kicker">Inbox</span>
+                <h2 id="all-notif-title">All notifications</h2>
+            </div>
+            <div class="head-actions">
+                <button class="btn btn-soft btn-sm" id="modal-mark-all" type="button"><i class="fa-solid fa-check-double"></i><span> Mark all read</span></button>
+                <button class="icon-btn" type="button" data-close aria-label="Close"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+        </div>
+        <div class="segmented" id="notif-segmented" role="tablist">
+            <button type="button" data-filter="all" class="is-active">All<span class="seg-count">0</span></button>
+            <button type="button" data-filter="unread">Unread<span class="seg-count">0</span></button>
+            <button type="button" data-filter="read">Read<span class="seg-count">0</span></button>
+        </div>
+        <div class="modal-body notif-full-list" id="all-notifications-list"></div>
+    </div>
+</div>
+
+<!-- ======================= CONFIRM DIALOG ======================= -->
+<div class="layer layer-top" id="confirm-modal" aria-hidden="true">
+    <div class="modal modal-sm" role="alertdialog" aria-modal="true" aria-labelledby="confirm-title" aria-describedby="confirm-message">
+        <div class="confirm-body">
+            <span class="confirm-icon"><i class="fa-solid fa-triangle-exclamation"></i></span>
+            <h2 id="confirm-title">Are you sure?</h2>
+            <p id="confirm-message"></p>
+        </div>
+        <div class="modal-foot">
+            <button type="button" class="btn btn-light" data-close>Cancel</button>
+            <button type="button" class="btn btn-danger" id="confirm-ok">Confirm</button>
+        </div>
+    </div>
+</div>
+
+<div class="toast-stack" id="toast-container" aria-live="polite"></div>
+
+<script src="js/interviewer-common.js"></script>
+<script src="js/interviewer-profile.js"></script>
+</body>
+</html>

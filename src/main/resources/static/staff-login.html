@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Staff Login | HireNova</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="preconnect" href="https://images.unsplash.com">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body class="auth-page staff-page">
+
+<div class="auth-shell">
+
+    <!-- ======================= PHOTO SIDE ======================= -->
+    <aside class="auth-aside">
+        <img src="https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=1400&q=80" alt="" fetchpriority="high" onerror="this.style.display='none'">
+
+        <a href="index.html" class="logo"><span class="logo-mark">H</span><span class="logo-word">Hire<em>Nova</em></span></a>
+
+        <div class="aside-copy">
+            <h2>The HireNova <span class="serif">management</span> workspace.</h2>
+            <p>For recruitment officers, interviewers and administrators.</p>
+            <ul class="aside-points">
+                <li><i class="fa-solid fa-clipboard-check"></i>Review and approve recruitment requests</li>
+                <li><i class="fa-solid fa-calendar-check"></i>Schedule and run interviews</li>
+                <li><i class="fa-solid fa-user-gear"></i>Manage users and industries</li>
+            </ul>
+        </div>
+
+        <div class="aside-foot">
+            <span><i class="fa-solid fa-shield-halved"></i>&nbsp; Internal access only · Activity may be monitored</span>
+        </div>
+    </aside>
+
+    <!-- ======================= FORM SIDE ======================= -->
+    <main class="auth-main">
+        <div class="auth-container">
+
+            <div class="auth-top">
+                <a href="index.html" class="auth-brand"><span class="logo-mark">H</span><span class="logo-word">Hire<em>Nova</em></span></a>
+            </div>
+
+            <div class="auth-box staff-auth-box">
+
+                <div class="auth-header">
+                    <div class="auth-label"><i class="fa-solid fa-shield-halved"></i> INTERNAL ACCESS</div>
+                    <h1>Staff <span class="serif">login</span></h1>
+                    <p>Access the HireNova management system.</p>
+                </div>
+
+                <form id="staffLoginForm" data-loading-message="staffLoginMessage" novalidate>
+
+                    <label id="staff-role-label">Staff role</label>
+                    <div class="role-picker staff-roles" data-role-picker="staffRole" role="group" aria-labelledby="staff-role-label">
+                        <button type="button" class="role-option" data-value="RECRUITMENT_OFFICER" aria-pressed="false">
+                            <span class="ro-icon tone-teal"><i class="fa-solid fa-user-tie"></i></span>
+                            <span><strong>Recruitment Officer</strong></span>
+                        </button>
+                        <button type="button" class="role-option" data-value="INTERVIEWER" aria-pressed="false">
+                            <span class="ro-icon tone-sky"><i class="fa-solid fa-comments"></i></span>
+                            <span><strong>Interviewer</strong></span>
+                        </button>
+                        <button type="button" class="role-option" data-value="MAIN_ADMIN" aria-pressed="false">
+                            <span class="ro-icon tone-violet"><i class="fa-solid fa-crown"></i></span>
+                            <span><strong>Main Admin</strong></span>
+                        </button>
+                        <button type="button" class="role-option" data-value="SUB_ADMIN" aria-pressed="false">
+                            <span class="ro-icon tone-primary"><i class="fa-solid fa-user-gear"></i></span>
+                            <span><strong>Sub Admin</strong></span>
+                        </button>
+                    </div>
+
+                    <!-- Read by staff-login.js -->
+                    <select id="staffRole" class="visually-hidden" tabindex="-1" aria-hidden="true">
+                        <option value="">Select staff role</option>
+                        <option value="RECRUITMENT_OFFICER">Recruitment Officer</option>
+                        <option value="INTERVIEWER">Interviewer</option>
+                        <option value="MAIN_ADMIN">Main Admin</option>
+                        <option value="SUB_ADMIN">Sub Admin</option>
+                    </select>
+
+                    <label for="staffEmail">Work email</label>
+                    <div class="input-icon">
+                        <i class="fa-regular fa-envelope"></i>
+                        <input type="email" id="staffEmail" placeholder="staff@hirenova.com" autocomplete="username" required>
+                    </div>
+
+                    <label for="staffPassword">Password</label>
+                    <div class="input-icon has-toggle">
+                        <i class="fa-solid fa-lock"></i>
+                        <input type="password" id="staffPassword" placeholder="Your password" autocomplete="current-password" required>
+                        <button type="button" class="pw-toggle" data-toggle-password="staffPassword" aria-label="Show password"><i class="fa-regular fa-eye"></i></button>
+                    </div>
+
+                    <button type="submit" class="primary-btn full-btn">Staff sign in <i class="fa-solid fa-arrow-right"></i></button>
+
+                    <div id="staffLoginMessage" role="status" aria-live="polite"></div>
+                </form>
+
+                <div class="secure-note"><i class="fa-solid fa-circle-info"></i> Staff accounts are created by a HireNova administrator.</div>
+
+                <div class="external-access">
+                    <p>Candidate or employer?</p>
+                    <a href="login.html"><i class="fa-regular fa-user"></i> External user login</a>
+                </div>
+
+                <p class="back-home"><a href="index.html"><i class="fa-solid fa-arrow-left"></i> Back to home</a></p>
+            </div>
+
+        </div>
+    </main>
+</div>
+
+<script src="js/validators.js"></script>
+
+<script src="js/site.js"></script>
+<script src="js/staff-login.js"></script>
+</body>
+</html>

@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HireNova | Candidate Dashboard</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+    <!-- Shared HireNova candidate theme + page styles -->
+    <link rel="stylesheet" href="/css/candidate-common.css">
+    <link rel="stylesheet" href="/css/candidate-dashboard.css">
+</head>
+
+<body>
+
+<!-- ======================= SIDEBAR ======================= -->
+<aside class="sidebar" id="sidebar">
+    <div class="brand">
+        <div class="brand-mark">H</div>
+        <div class="brand-text">Hire<span>Nova</span></div>
+        <button class="icon-btn sidebar-close" id="sidebar-close" type="button" aria-label="Close menu">
+            <i class="fa-solid fa-xmark"></i>
+        </button>
+    </div>
+
+    <p class="nav-label">Menu</p>
+
+    <nav class="sidebar-nav">
+        <a href="candidate-dashboard.html" class="nav-item active" aria-current="page">
+            <i class="fa-solid fa-table-cells-large"></i><span>Dashboard</span>
+        </a>
+        <a href="candidate-jobs.html" class="nav-item">
+            <i class="fa-solid fa-magnifying-glass"></i><span>Find Jobs</span>
+        </a>
+        <a href="candidate-applications.html" class="nav-item">
+            <i class="fa-solid fa-file-lines"></i><span>My Applications</span>
+            <span class="nav-badge" id="nav-applications-badge" hidden>0</span>
+        </a>
+        <a href="candidate-profile.html" class="nav-item">
+            <i class="fa-solid fa-user"></i><span>My Profile</span>
+        </a>
+    </nav>
+
+    <div class="sidebar-card" id="sidebar-progress" hidden>
+        <strong>Profile strength <span data-percent style="float:right;color:var(--gold-700)">0%</span></strong>
+        <p>A complete profile and CV help recruiters shortlist you faster.</p>
+        <div class="meter"><span></span></div>
+        <a href="candidate-profile.html" class="btn btn-primary btn-sm" style="width:100%">Complete profile</a>
+    </div>
+
+    <div class="sidebar-bottom">
+        <a class="sidebar-account" href="candidate-profile.html">
+            <span class="avatar avatar-sm" id="sidebar-avatar">C</span>
+            <span class="sidebar-account-meta">
+                <strong id="sidebar-name">Candidate</strong>
+                <small id="sidebar-email"></small>
+            </span>
+        </a>
+        <button class="logout-btn" id="logout-btn" type="button">
+            <i class="fa-solid fa-arrow-right-from-bracket"></i><span>Log out</span>
+        </button>
+    </div>
+</aside>
+<div class="sidebar-backdrop" id="sidebar-backdrop"></div>
+
+<!-- ======================= MAIN ======================= -->
+<main class="main">
+
+    <header class="topbar">
+        <div class="topbar-left">
+            <button class="icon-btn menu-toggle" id="menu-toggle" type="button" aria-label="Open menu">
+                <i class="fa-solid fa-bars"></i>
+            </button>
+            <div>
+                <h1 class="page-title">Dashboard</h1>
+                <p class="page-subtitle" id="page-subtitle">Your job search at a glance</p>
+            </div>
+        </div>
+
+        <div class="topbar-right">
+            <div class="notif-wrap">
+                <button class="icon-btn notif-btn" id="notification-btn" type="button"
+                        aria-label="Notifications" aria-expanded="false" aria-controls="notification-popup">
+                    <i class="fa-regular fa-bell"></i>
+                    <span class="notif-badge" id="notification-badge" hidden>0</span>
+                </button>
+                <div class="notif-popover" id="notification-popup" hidden>
+                    <div class="popover-head">
+                        <div>
+                            <h3>Notifications</h3>
+                            <span id="notification-summary">Loading…</span>
+                        </div>
+                        <button class="link-btn" id="mark-all-notifications" type="button">
+                            <i class="fa-solid fa-check-double"></i> Mark all read
+                        </button>
+                    </div>
+                    <div class="popover-list" id="popup-notification-list"></div>
+                    <button class="popover-foot" type="button" data-open-notifications>
+                        View all notifications <i class="fa-solid fa-arrow-right"></i>
+                    </button>
+                </div>
+            </div>
+
+            <a class="profile-btn" href="candidate-profile.html" aria-label="Open my profile">
+                <span class="avatar" id="top-avatar">C</span>
+                <span class="profile-meta">
+                    <strong id="top-name">Candidate</strong>
+                    <small>Candidate</small>
+                </span>
+                <i class="fa-solid fa-chevron-right"></i>
+            </a>
+        </div>
+    </header>
+
+    <section class="content">
+
+        <!-- Hero -->
+        <div class="hero">
+            <div class="hero-text">
+                <span class="hero-eyebrow"><span id="greeting">Welcome back</span> 👋</span>
+                <h2 id="welcome-name" class="is-loading">Loading…</h2>
+                <p id="hero-message">Here's what's happening with your job search today.</p>
+                <div class="hero-actions" style="justify-content:flex-start;margin-top:16px">
+                    <a href="candidate-jobs.html" class="btn btn-primary"><i class="fa-solid fa-magnifying-glass"></i> Browse jobs</a>
+                    <a href="candidate-applications.html" class="btn btn-glass"><i class="fa-solid fa-file-lines"></i> My applications</a>
+                </div>
+            </div>
+
+            <a class="hero-strength" href="candidate-profile.html" id="hero-strength">
+                <div class="ring" id="strength-ring">
+                    <svg viewBox="0 0 36 36" aria-hidden="true">
+                        <circle class="ring-track" cx="18" cy="18" r="15.9155"></circle>
+                        <circle class="ring-fill" cx="18" cy="18" r="15.9155"></circle>
+                    </svg>
+                    <span class="ring-label" id="strength-value">0%</span>
+                </div>
+                <div>
+                    <strong>Profile strength</strong>
+                    <span id="strength-text">Checking your profile…</span>
+                </div>
+            </a>
+        </div>
+
+        <!-- Stats -->
+        <div class="stats-grid">
+            <article class="stat-card">
+                <div class="stat-top">
+                    <span class="stat-label">Open jobs</span>
+                    <span class="stat-icon tone-gold"><i class="fa-solid fa-briefcase"></i></span>
+                </div>
+                <strong class="stat-value" id="stat-jobs">0</strong>
+                <span class="stat-foot" id="stat-jobs-foot">Available to you</span>
+            </article>
+            <article class="stat-card">
+                <div class="stat-top">
+                    <span class="stat-label">Applications</span>
+                    <span class="stat-icon tone-blue"><i class="fa-solid fa-paper-plane"></i></span>
+                </div>
+                <strong class="stat-value" id="stat-applications">0</strong>
+                <span class="stat-foot" id="stat-applications-foot">Submitted so far</span>
+            </article>
+            <article class="stat-card">
+                <div class="stat-top">
+                    <span class="stat-label">Interviews</span>
+                    <span class="stat-icon tone-violet"><i class="fa-solid fa-calendar-check"></i></span>
+                </div>
+                <strong class="stat-value" id="stat-interviews">0</strong>
+                <span class="stat-foot">Scheduled or recommended</span>
+            </article>
+            <article class="stat-card">
+                <div class="stat-top">
+                    <span class="stat-label">Offers</span>
+                    <span class="stat-icon tone-green"><i class="fa-solid fa-trophy"></i></span>
+                </div>
+                <strong class="stat-value" id="stat-offers">0</strong>
+                <span class="stat-foot">Selected or hired</span>
+            </article>
+        </div>
+
+        <!-- Recommended + pipeline -->
+        <div class="grid-2 grid-wide">
+            <article class="card">
+                <div class="card-head">
+                    <div>
+                        <h3>Recommended for you</h3>
+                        <p id="recommended-sub">Open roles that match your skills</p>
+                    </div>
+                    <a href="candidate-jobs.html" class="link-btn">All jobs <i class="fa-solid fa-arrow-right"></i></a>
+                </div>
+                <div class="rec-list" id="recommended-jobs"></div>
+            </article>
+
+            <div class="stack">
+                <article class="card" id="checklist-card" hidden>
+                    <div class="card-head">
+                        <div>
+                            <h3>Finish your profile</h3>
+                            <p>Recruiters see complete profiles first</p>
+                        </div>
+                    </div>
+                    <ul class="checklist" id="profile-checklist"></ul>
+                    <a href="candidate-profile.html" class="btn btn-soft btn-sm" style="width:100%;margin-top:12px">
+                        <i class="fa-solid fa-user-pen"></i> Update profile
+                    </a>
+                </article>
+
+                <article class="card">
+                    <div class="card-head">
+                        <div>
+                            <h3>Application progress</h3>
+                            <p>Where your applications are right now</p>
+                        </div>
+                    </div>
+                    <div class="pipeline" id="pipeline"></div>
+                </article>
+            </div>
+        </div>
+
+        <!-- Recent applications + notifications -->
+        <div class="grid-2">
+            <article class="card">
+                <div class="card-head">
+                    <div>
+                        <h3>Recent applications</h3>
+                        <p>Your latest submissions</p>
+                    </div>
+                    <a href="candidate-applications.html" class="link-btn">View all <i class="fa-solid fa-arrow-right"></i></a>
+                </div>
+                <div class="app-mini-list" id="recent-applications"></div>
+            </article>
+
+            <article class="card">
+                <div class="card-head">
+                    <div>
+                        <h3>Notifications</h3>
+                        <p>Latest updates on your applications</p>
+                    </div>
+                    <button class="link-btn" type="button" data-open-notifications>View all <i class="fa-solid fa-arrow-right"></i></button>
+                </div>
+                <div class="feed" id="recent-notification-list"></div>
+            </article>
+        </div>
+
+        <!-- Industries -->
+        <article class="card">
+            <div class="card-head">
+                <div>
+                    <h3>Jobs by industry</h3>
+                    <p>Open roles grouped by industry</p>
+                </div>
+            </div>
+            <div class="industry-grid" id="industry-breakdown"></div>
+        </article>
+
+    </section>
+</main>
+
+<!-- Shared modals (confirm, all notifications, toasts) are added by candidate-common.js -->
+<script src="/js/validators.js"></script>
+<script src="/js/candidate-common.js"></script>
+<script src="/js/candidate-dashboard.js"></script>
+<script src="/js/chatbot.js"></script>
+</body>
+</html>

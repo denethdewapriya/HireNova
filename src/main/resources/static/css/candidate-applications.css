@@ -1,0 +1,54 @@
+/* =====================================================
+   HIRENOVA — CANDIDATE APPLICATIONS
+   Page styles. Shared theme lives in candidate-common.css
+   ===================================================== */
+
+.app-list { display: flex; flex-direction: column; gap: 10px; }
+.app-list > .empty-state { padding: 48px 16px; }
+
+.app-row {
+    display: grid;
+    grid-template-columns: 44px minmax(0, 2fr) minmax(0, 1fr) auto auto;
+    align-items: center; gap: 16px;
+    padding: 14px 16px;
+    border: 1px solid var(--border); border-radius: 16px;
+    background: var(--surface);
+    transition: border-color .2s, box-shadow .2s, transform .2s;
+    cursor: pointer;
+}
+.app-row:hover { border-color: #e6d7ae; box-shadow: 0 10px 26px rgba(120, 90, 20, .07); transform: translateY(-1px); }
+.app-row:focus-visible { outline: 2px solid var(--gold-600); outline-offset: 2px; }
+.app-row.is-closed { background: var(--surface-2); }
+.app-row.is-skeleton { cursor: default; }
+
+.app-icon { width: 44px; height: 44px; border-radius: 13px; display: grid; place-items: center; font-size: 16px; font-weight: 800; }
+.app-main { min-width: 0; display: flex; flex-direction: column; gap: 3px; }
+.app-main strong { font-size: 14.5px; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.app-main small { font-size: 12px; color: var(--muted); }
+.app-progress { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+.app-progress small { font-size: 12px; color: var(--muted); }
+.app-status { display: flex; justify-content: flex-end; }
+
+/* Details */
+.details-stepper { padding: 6px 0 18px; border-bottom: 1px solid var(--border-2); margin-bottom: 18px; }
+.cover-letter {
+    font-size: 14px; line-height: 1.7; color: var(--text-2);
+    white-space: pre-line; overflow-wrap: anywhere;
+    padding: 14px 16px; border-radius: 14px;
+    background: var(--surface-2); border: 1px solid var(--border-2);
+}
+.cover-letter.is-empty { color: var(--muted); font-style: italic; }
+.status-note { margin-bottom: 16px; }
+
+@media (max-width: 900px) {
+    .app-row { grid-template-columns: 44px minmax(0, 1fr) auto; }
+    .app-progress { grid-column: 2 / -1; order: 3; }
+    .app-row > .btn { display: none; }
+}
+@media (max-width: 560px) {
+    .app-row { grid-template-columns: 40px minmax(0, 1fr); gap: 10px 12px; padding: 12px; }
+    .app-icon { width: 40px; height: 40px; }
+    .app-status { grid-column: 2; justify-content: flex-start; order: 2; }
+    .app-progress { grid-column: 2; }
+    .page-head .btn { width: 100%; }
+}

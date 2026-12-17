@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Register | HireNova</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="preconnect" href="https://images.unsplash.com">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body class="auth-page">
+
+<div class="auth-shell">
+
+    <!-- ======================= PHOTO SIDE ======================= -->
+    <aside class="auth-aside">
+        <img src="https://images.unsplash.com/photo-1556761175-5973dc0f32e7?auto=format&fit=crop&w=1400&q=80" alt="" fetchpriority="high" onerror="this.style.display='none'">
+
+        <a href="index.html" class="logo"><span class="logo-mark">H</span><span class="logo-word">Hire<em>Nova</em></span></a>
+
+        <div class="aside-copy">
+            <h2>Start your <span class="serif">recruitment</span> journey today.</h2>
+            <p>Whether you're hiring or looking for your next role, it takes less than two minutes to get started.</p>
+            <ul class="aside-points">
+                <li><i class="fa-solid fa-envelope-circle-check"></i>Verify your email with a one-time code</li>
+                <li><i class="fa-solid fa-industry"></i>Choose your industry for relevant matches</li>
+                <li><i class="fa-solid fa-lock"></i>Your details stay private and secure</li>
+            </ul>
+        </div>
+
+        <div class="aside-foot">
+            <div class="avatar-stack">
+                <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=80&q=80" alt="" loading="lazy" onerror="this.style.display='none'">
+                <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=80&q=80" alt="" loading="lazy" onerror="this.style.display='none'">
+                <img src="https://images.unsplash.com/photo-1438761681033-6461ffad8d80?auto=format&fit=crop&w=80&q=80" alt="" loading="lazy" onerror="this.style.display='none'">
+            </div>
+            <span>Free for candidates and employers.</span>
+        </div>
+    </aside>
+
+    <!-- ======================= FORM SIDE ======================= -->
+    <main class="auth-main">
+        <div class="auth-container">
+
+            <div class="auth-top">
+                <a href="index.html" class="auth-brand"><span class="logo-mark">H</span><span class="logo-word">Hire<em>Nova</em></span></a>
+            </div>
+
+            <div class="auth-box">
+
+                <div class="auth-header">
+                    <div class="auth-label"><i class="fa-solid fa-user-plus"></i> JOIN HIRENOVA</div>
+                    <h1>Create your <span class="serif">account</span></h1>
+                    <p>Join HireNova and start your recruitment journey.</p>
+                </div>
+
+                <div class="steps-bar" aria-hidden="true">
+                    <span class="sb is-active">1. Account type</span>
+                    <span class="sb">2. Verify email</span>
+                    <span class="sb">3. Your details</span>
+                </div>
+
+                <label id="role-label">I want to</label>
+                <div class="role-picker" data-role-picker="role" role="group" aria-labelledby="role-label">
+                    <button type="button" class="role-option" data-value="EMPLOYER" aria-pressed="false">
+                        <span class="ro-icon tone-primary"><i class="fa-solid fa-building"></i></span>
+                        <span><strong>Hire talent</strong><small>Employer account</small></span>
+                    </button>
+                    <button type="button" class="role-option" data-value="CANDIDATE" aria-pressed="false">
+                        <span class="ro-icon tone-teal"><i class="fa-solid fa-user-graduate"></i></span>
+                        <span><strong>Find a job</strong><small>Candidate account</small></span>
+                    </button>
+                </div>
+
+                <!-- Read by register.js -->
+                <select id="role" class="visually-hidden" tabindex="-1" aria-hidden="true">
+                    <option value="">Select account type</option>
+                    <option value="EMPLOYER">Employer</option>
+                    <option value="CANDIDATE">Candidate</option>
+                </select>
+
+
+                <!-- ============ EMAIL VERIFICATION ============ -->
+                <div id="verificationSection">
+
+                    <label for="email">Email address</label>
+                    <div class="input-button">
+                        <input type="email" id="email" placeholder="you@example.com" autocomplete="email">
+                        <button type="button" id="sendOtpBtn" class="small-btn">Send OTP</button>
+                    </div>
+
+                    <div id="otpSection">
+                        <label for="otp">Verification code</label>
+                        <div class="input-button">
+                            <input type="text" id="otp" placeholder="6-digit code" maxlength="6">
+                            <button type="button" id="verifyOtpBtn" class="small-btn">Verify</button>
+                        </div>
+                        <p class="field-note">We'll email you a 6-digit code. Check your spam folder if it doesn't arrive.</p>
+                    </div>
+
+                    <div id="verificationMessage" role="status" aria-live="polite"></div>
+                    <span class="verified-chip" id="verified-chip" hidden><i class="fa-solid fa-circle-check"></i> Email verified</span>
+                </div>
+
+
+                <!-- ============ REGISTRATION FORM ============ -->
+                <form id="registerForm" class="field-group" novalidate>
+
+                    <!-- EMPLOYER -->
+                    <div id="employerFields">
+                        <label for="companyName">Company name</label>
+                        <div class="input-icon">
+                            <i class="fa-solid fa-building"></i>
+                            <input type="text" id="companyName" placeholder="Your company name" autocomplete="organization">
+                        </div>
+                    </div>
+
+                    <!-- CANDIDATE -->
+                    <div id="candidateFields">
+                        <div class="form-row">
+                            <div>
+                                <label for="firstName">First name</label>
+                                <input type="text" id="firstName" placeholder="First name" autocomplete="given-name">
+                            </div>
+                            <div>
+                                <label for="lastName">Last name</label>
+                                <input type="text" id="lastName" placeholder="Last name" autocomplete="family-name">
+                            </div>
+                        </div>
+
+                        <label for="nic">NIC</label>
+                        <div class="input-icon">
+                            <i class="fa-regular fa-id-card"></i>
+                            <input type="text" id="nic" placeholder="NIC number">
+                        </div>
+                    </div>
+
+                    <!-- INDUSTRY (filled by register.js) -->
+                    <label for="industryId">Industry</label>
+                    <select id="industryId" required>
+                        <option value="">Select your industry</option>
+                    </select>
+
+                    <!-- COMMON -->
+                    <label for="contactNumber">Contact number</label>
+                    <div class="input-icon">
+                        <i class="fa-solid fa-phone"></i>
+                        <input type="tel" id="contactNumber" placeholder="+94 7X XXX XXXX" autocomplete="tel">
+                    </div>
+
+                    <label for="password">Password</label>
+                    <div class="input-icon has-toggle">
+                        <i class="fa-solid fa-lock"></i>
+                        <input type="password" id="password" placeholder="Create a password" autocomplete="new-password">
+                        <button type="button" class="pw-toggle" data-toggle-password="password" aria-label="Show password"><i class="fa-regular fa-eye"></i></button>
+                    </div>
+                    <div class="pw-meter" id="pw-meter" data-level="0" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+                    <div class="pw-hint"><span id="pw-strength">Use 8+ characters with a mix of letters and numbers</span></div>
+
+                    <label for="confirmPassword">Confirm password</label>
+                    <div class="input-icon has-toggle">
+                        <i class="fa-solid fa-lock"></i>
+                        <input type="password" id="confirmPassword" placeholder="Confirm your password" autocomplete="new-password">
+                        <button type="button" class="pw-toggle" data-toggle-password="confirmPassword" aria-label="Show password"><i class="fa-regular fa-eye"></i></button>
+                    </div>
+                    <div class="pw-hint"><span id="pw-match"></span></div>
+
+                    <button type="submit" id="registerBtn" class="primary-btn full-btn">Create Account</button>
+
+                    <div id="registerMessage" role="status" aria-live="polite"></div>
+                </form>
+
+                <p class="switch-auth">Already have an account? <a href="login.html">Sign in</a></p>
+                <p class="back-home"><a href="index.html"><i class="fa-solid fa-arrow-left"></i> Back to home</a></p>
+            </div>
+
+        </div>
+    </main>
+</div>
+
+<script src="js/validators.js"></script>
+
+<script src="js/site.js"></script>
+<script src="js/register.js"></script>
+<script src="js/chatbot.js"></script>
+</body>
+</html>

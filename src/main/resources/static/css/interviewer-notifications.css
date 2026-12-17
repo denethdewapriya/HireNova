@@ -1,0 +1,430 @@
+/* =========================================================
+   INTERVIEWER NOTIFICATIONS
+========================================================= */
+
+
+/* =========================================================
+   NOTIFICATION BADGE
+========================================================= */
+
+.notification-badge {
+    position: absolute;
+
+    top: -7px;
+    right: -7px;
+
+    min-width: 25px;
+    height: 25px;
+
+    padding: 0 6px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 50%;
+
+    background: #c94c4c;
+    color: #ffffff;
+
+    border: 2px solid #ffffff;
+
+    font-family: 'Poppins', sans-serif;
+
+    font-size: 11px;
+    font-weight: 700;
+
+    line-height: 1;
+}
+
+.notification-badge-empty {
+    display: none;
+}
+
+
+/* =========================================================
+   NOTIFICATION MODAL
+========================================================= */
+
+.notification-modal-content {
+    width: min(570px, 100%);
+}
+
+
+/* =========================================================
+   NOTIFICATION LIST
+========================================================= */
+
+.notification-modal-list {
+    display: flex;
+
+    flex-direction: column;
+
+    gap: 10px;
+
+    max-height: 480px;
+
+    overflow-y: auto;
+
+    padding-right: 3px;
+}
+
+
+/* Scrollbar */
+
+.notification-modal-list::-webkit-scrollbar {
+    width: 5px;
+}
+
+.notification-modal-list::-webkit-scrollbar-track {
+    background: #f5f5f5;
+}
+
+.notification-modal-list::-webkit-scrollbar-thumb {
+    background: #d8c98e;
+    border-radius: 10px;
+}
+
+
+/* =========================================================
+   NOTIFICATION ITEM
+========================================================= */
+
+.notification-item {
+    display: flex;
+
+    align-items: flex-start;
+
+    gap: 13px;
+
+    padding: 15px;
+
+    background: #fafafa;
+
+    border: 1px solid #eeeeee;
+
+    border-radius: 12px;
+
+    transition: all 0.2s ease;
+}
+
+.notification-item:hover {
+    border-color: #e8d48a;
+
+    background: #fffdf7;
+
+    transform: translateY(-1px);
+}
+
+
+/* Unread */
+
+.notification-item.unread {
+    background: #fff9e8;
+
+    border-color: #eed47c;
+}
+
+
+/* =========================================================
+   NOTIFICATION ICON
+========================================================= */
+
+.notification-item-icon {
+    width: 40px;
+    height: 40px;
+
+    flex-shrink: 0;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 10px;
+
+    background: #fff1c7;
+
+    color: #b8860b;
+
+    font-size: 15px;
+}
+
+.notification-item.unread
+.notification-item-icon {
+    background: #f4c542;
+
+    color: #302b22;
+}
+
+
+/* =========================================================
+   CONTENT
+========================================================= */
+
+.notification-item-content {
+    min-width: 0;
+
+    flex: 1;
+}
+
+.notification-item-header {
+    display: flex;
+
+    align-items: center;
+
+    gap: 7px;
+}
+
+.notification-item-header h4 {
+    margin: 0;
+
+    color: #302c27;
+
+    font-size: 13px;
+
+    font-weight: 700;
+}
+
+.notification-item-content p {
+    margin: 6px 0 10px;
+
+    color: #777;
+
+    font-size: 11px;
+
+    line-height: 1.6;
+
+    word-break: break-word;
+}
+
+
+/* =========================================================
+   UNREAD DOT
+========================================================= */
+
+.unread-dot {
+    width: 7px;
+    height: 7px;
+
+    flex-shrink: 0;
+
+    border-radius: 50%;
+
+    background: #c94c4c;
+}
+
+
+/* =========================================================
+   FOOTER
+========================================================= */
+
+.notification-item-footer {
+    display: flex;
+
+    align-items: center;
+
+    justify-content: space-between;
+
+    gap: 10px;
+}
+
+.notification-item-footer > span:first-child {
+    color: #aaa;
+
+    font-size: 9px;
+}
+
+
+/* =========================================================
+   MARK AS READ
+========================================================= */
+
+.mark-read-btn {
+    padding: 5px 9px;
+
+    border: 1px solid #e3cf79;
+
+    border-radius: 6px;
+
+    background: #ffffff;
+
+    color: #9b7400;
+
+    font-family: 'Poppins', sans-serif;
+
+    font-size: 9px;
+    font-weight: 600;
+
+    cursor: pointer;
+
+    transition: all 0.2s ease;
+}
+
+.mark-read-btn:hover {
+    background: #f4c542;
+
+    color: #302b22;
+
+    border-color: #f4c542;
+}
+
+
+/* =========================================================
+   READ LABEL
+========================================================= */
+
+.read-label {
+    display: inline-flex;
+
+    align-items: center;
+
+    gap: 4px;
+
+    color: #6e9a7d !important;
+
+    font-size: 9px !important;
+}
+
+.read-label i {
+    font-size: 8px;
+}
+
+
+/* =========================================================
+   EMPTY STATE
+========================================================= */
+
+.notification-empty-state {
+    display: flex;
+
+    flex-direction: column;
+
+    align-items: center;
+
+    justify-content: center;
+
+    padding: 55px 25px;
+
+    text-align: center;
+}
+
+.notification-empty-icon {
+    width: 60px;
+    height: 60px;
+
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    margin-bottom: 14px;
+
+    border-radius: 50%;
+
+    background: #f7f4ec;
+
+    color: #b8aa82;
+
+    font-size: 22px;
+}
+
+.notification-empty-state h3 {
+    margin: 0 0 6px;
+
+    color: #403b34;
+
+    font-family: 'Playfair Display', serif;
+
+    font-size: 18px;
+}
+
+.notification-empty-state p {
+    margin: 0;
+
+    color: #999;
+
+    font-size: 11px;
+}
+
+
+/* =========================================================
+   NOTIFICATION BUTTON
+========================================================= */
+
+#notificationBtn {
+    position: relative;
+
+    width: 42px;
+    height: 42px;
+
+    display: inline-flex;
+
+    align-items: center;
+    justify-content: center;
+
+    padding: 0;
+
+    border: 1px solid #e5dfd2;
+
+    border-radius: 11px;
+
+    background: #ffffff;
+
+    color: #4a463f;
+
+    cursor: pointer;
+
+    transition: all 0.25s ease;
+
+    box-shadow:
+        0 3px 10px rgba(0, 0, 0, 0.05);
+}
+
+#notificationBtn:hover {
+    background: #fff8e7;
+
+    border-color: #e8c75b;
+
+    color: #b8860b;
+
+    transform: translateY(-2px);
+
+    box-shadow:
+        0 6px 15px rgba(0, 0, 0, 0.09);
+}
+
+
+/* =========================================================
+   MOBILE
+========================================================= */
+
+@media (max-width: 600px) {
+
+    .notification-modal-content {
+        padding: 20px;
+    }
+
+    .notification-modal-list {
+        max-height: 65vh;
+    }
+
+    .notification-item {
+        padding: 12px;
+    }
+
+    .notification-item-icon {
+        width: 36px;
+        height: 36px;
+    }
+
+    .notification-item-footer {
+        align-items: flex-start;
+
+        flex-direction: column;
+    }
+
+    .mark-read-btn {
+        width: 100%;
+    }
+
+}

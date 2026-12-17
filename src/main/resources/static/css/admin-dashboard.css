@@ -1,0 +1,52 @@
+/* =====================================================
+   HIRENOVA — ADMIN DASHBOARDS (Main + Sub Admin)
+   Page styles. Shared theme lives in admin-common.css
+   ===================================================== */
+
+.industry-overview { display: flex; flex-direction: column; }
+.ind-row {
+    display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 12px;
+    padding: 12px 0; border-top: 1px solid var(--border-2);
+}
+.ind-row:first-child { border-top: 0; padding-top: 0; }
+.ind-row.is-off { opacity: .7; }
+.ind-row .mini-main strong { display: flex; align-items: center; gap: 8px; }
+.ind-row .mini-main strong .status-pill { height: 22px; font-size: 10.5px; }
+.ind-counts { display: flex; gap: 6px; }
+.ind-counts span {
+    display: inline-flex; align-items: center; gap: 5px;
+    height: 28px; padding: 0 9px; border-radius: 9px;
+    background: var(--surface-2); border: 1px solid var(--border);
+    font-size: 12px; font-weight: 700; color: var(--text-2);
+}
+.ind-counts i { font-size: 10.5px; color: var(--muted); }
+.warn-text { color: #b0700a; font-style: normal; font-weight: 600; }
+
+.mini-end { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; justify-content: flex-end; }
+.mini-link { border-radius: 10px; transition: background .15s; }
+.mini-list .mini-link { padding-left: 6px; padding-right: 6px; margin: 0 -6px; }
+.mini-link:hover { background: var(--surface-2); }
+
+.pipe-total { display: flex; align-items: baseline; gap: 8px; margin-bottom: 4px; }
+.pipe-total strong { font-size: 30px; font-weight: 800; letter-spacing: -.03em; }
+.pipe-total span { font-size: 13px; color: var(--muted); }
+a.bar-row { padding: 6px 8px; margin: 0 -8px; border-radius: 10px; transition: background .15s; }
+a.bar-row:hover { background: var(--surface-2); }
+
+.date-chip {
+    flex-shrink: 0; width: 42px; height: 46px; border-radius: 12px;
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    background: var(--accent-50); color: var(--accent-700); border: 1px solid var(--accent-100);
+}
+.date-chip strong { font-size: 16px; font-weight: 800; line-height: 1; }
+.date-chip small { font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: .06em; margin-top: 3px; }
+
+.content > .scope-note { margin-top: -4px; }
+
+@media (max-width: 720px) {
+    .ind-row { grid-template-columns: auto minmax(0, 1fr); }
+    .ind-counts { grid-column: 2; }
+    .mini-row { grid-template-columns: auto minmax(0, 1fr); }
+    .mini-row > :last-child:not(.mini-main) { grid-column: 2; justify-self: start; }
+    .mini-end { justify-content: flex-start; }
+}

@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HireNova | My Profile</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+    <!-- Shared HireNova candidate theme + page styles -->
+    <link rel="stylesheet" href="/css/candidate-common.css">
+    <link rel="stylesheet" href="/css/candidate-profile.css">
+</head>
+
+<body>
+
+<!-- ======================= SIDEBAR ======================= -->
+<aside class="sidebar" id="sidebar">
+    <div class="brand">
+        <div class="brand-mark">H</div>
+        <div class="brand-text">Hire<span>Nova</span></div>
+        <button class="icon-btn sidebar-close" id="sidebar-close" type="button" aria-label="Close menu">
+            <i class="fa-solid fa-xmark"></i>
+        </button>
+    </div>
+
+    <p class="nav-label">Menu</p>
+
+    <nav class="sidebar-nav">
+        <a href="candidate-dashboard.html" class="nav-item">
+            <i class="fa-solid fa-table-cells-large"></i><span>Dashboard</span>
+        </a>
+        <a href="candidate-jobs.html" class="nav-item">
+            <i class="fa-solid fa-magnifying-glass"></i><span>Find Jobs</span>
+        </a>
+        <a href="candidate-applications.html" class="nav-item">
+            <i class="fa-solid fa-file-lines"></i><span>My Applications</span>
+            <span class="nav-badge" id="nav-applications-badge" hidden>0</span>
+        </a>
+        <a href="candidate-profile.html" class="nav-item active" aria-current="page">
+            <i class="fa-solid fa-user"></i><span>My Profile</span>
+        </a>
+    </nav>
+
+    <div class="sidebar-bottom">
+        <a class="sidebar-account" href="candidate-profile.html">
+            <span class="avatar avatar-sm" id="sidebar-avatar">C</span>
+            <span class="sidebar-account-meta">
+                <strong id="sidebar-name">Candidate</strong>
+                <small id="sidebar-email"></small>
+            </span>
+        </a>
+        <button class="logout-btn" id="logout-btn" type="button">
+            <i class="fa-solid fa-arrow-right-from-bracket"></i><span>Log out</span>
+        </button>
+    </div>
+</aside>
+<div class="sidebar-backdrop" id="sidebar-backdrop"></div>
+
+<!-- ======================= MAIN ======================= -->
+<main class="main">
+
+    <header class="topbar">
+        <div class="topbar-left">
+            <button class="icon-btn menu-toggle" id="menu-toggle" type="button" aria-label="Open menu">
+                <i class="fa-solid fa-bars"></i>
+            </button>
+            <div>
+                <h1 class="page-title">My Profile</h1>
+                <p class="page-subtitle" id="page-subtitle">Your details, skills and CV</p>
+            </div>
+        </div>
+
+        <div class="topbar-right">
+            <div class="notif-wrap">
+                <button class="icon-btn notif-btn" id="notification-btn" type="button"
+                        aria-label="Notifications" aria-expanded="false" aria-controls="notification-popup">
+                    <i class="fa-regular fa-bell"></i>
+                    <span class="notif-badge" id="notification-badge" hidden>0</span>
+                </button>
+                <div class="notif-popover" id="notification-popup" hidden>
+                    <div class="popover-head">
+                        <div>
+                            <h3>Notifications</h3>
+                            <span id="notification-summary">Loading…</span>
+                        </div>
+                        <button class="link-btn" id="mark-all-notifications" type="button">
+                            <i class="fa-solid fa-check-double"></i> Mark all read
+                        </button>
+                    </div>
+                    <div class="popover-list" id="popup-notification-list"></div>
+                    <button class="popover-foot" type="button" data-open-notifications>
+                        View all notifications <i class="fa-solid fa-arrow-right"></i>
+                    </button>
+                </div>
+            </div>
+
+            <a class="profile-btn" href="candidate-profile.html" aria-label="Open my profile">
+                <span class="avatar" id="top-avatar">C</span>
+                <span class="profile-meta">
+                    <strong id="top-name">Candidate</strong>
+                    <small>Candidate</small>
+                </span>
+                <i class="fa-solid fa-chevron-right"></i>
+            </a>
+        </div>
+    </header>
+
+    <section class="content">
+
+        <div class="page-head">
+            <div>
+                <h2>My profile</h2>
+                <p>Keep your details and CV up to date so recruiters can find you.</p>
+            </div>
+        </div>
+
+        <div class="profile-layout">
+
+            <!-- Main form -->
+            <form class="profile-main" id="profile-form" novalidate>
+
+                <article class="card">
+                    <div class="card-head">
+                        <div>
+                            <h3><i class="fa-solid fa-user sec-icon"></i> Personal details</h3>
+                            <p>Basic information about you</p>
+                        </div>
+                    </div>
+                    <div class="form-grid">
+                        <label class="field">
+                            <span>Date of birth</span>
+                            <input type="date" id="dateOfBirth">
+                        </label>
+                        <label class="field">
+                            <span>Gender</span>
+                            <select id="gender">
+                                <option value="">Prefer not to say</option>
+                                <option value="Male">Male</option>
+                                <option value="Female">Female</option>
+                                <option value="Other">Other</option>
+                            </select>
+                        </label>
+                    </div>
+                </article>
+
+                <article class="card">
+                    <div class="card-head">
+                        <div>
+                            <h3><i class="fa-solid fa-location-dot sec-icon"></i> Location</h3>
+                            <p>Where you're based</p>
+                        </div>
+                    </div>
+                    <div class="form-grid">
+                        <label class="field full">
+                            <span>Address</span>
+                            <input type="text" id="address" placeholder="No. 12, Main Street">
+                        </label>
+                        <label class="field">
+                            <span>City</span>
+                            <input type="text" id="city" placeholder="Colombo">
+                        </label>
+                        <label class="field">
+                            <span>Province</span>
+                            <input type="text" id="province" list="province-list" placeholder="Western">
+                        </label>
+                        <label class="field">
+                            <span>Country</span>
+                            <input type="text" id="country" placeholder="Sri Lanka">
+                        </label>
+                    </div>
+                    <datalist id="province-list">
+                        <option value="Western"></option><option value="Central"></option><option value="Southern"></option>
+                        <option value="Northern"></option><option value="Eastern"></option><option value="North Western"></option>
+                        <option value="North Central"></option><option value="Uva"></option><option value="Sabaragamuwa"></option>
+                    </datalist>
+                </article>
+
+                <article class="card">
+                    <div class="card-head">
+                        <div>
+                            <h3><i class="fa-solid fa-briefcase sec-icon"></i> Professional</h3>
+                            <p>Your education, skills and experience</p>
+                        </div>
+                    </div>
+                    <div class="form-grid">
+                        <label class="field full">
+                            <span>Highest education</span>
+                            <input type="text" id="highestEducation" placeholder="e.g. BSc in Information Technology">
+                        </label>
+
+                        <div class="field full">
+                            <span>Skills</span>
+                            <div class="tag-input" id="skills-box">
+                                <div class="tag-list" id="skills-tags"></div>
+                                <input type="text" id="skills-entry" placeholder="Type a skill and press Enter" aria-label="Add a skill">
+                            </div>
+                            <input type="hidden" id="skills">
+                            <span class="field-hint"><span>Press Enter or comma to add. Skills are used to match you with jobs.</span><span id="skills-count">0 skills</span></span>
+                        </div>
+
+                        <label class="field full">
+                            <span>Professional summary</span>
+                            <textarea id="professionalSummary" rows="4" placeholder="A short introduction about your career and goals…"></textarea>
+                            <span class="field-hint"><span></span><span><span id="summary-count">0</span> characters</span></span>
+                        </label>
+
+                        <label class="field full">
+                            <span>Work experience</span>
+                            <textarea id="workExperience" rows="5" placeholder="Company, role, dates and key achievements…"></textarea>
+                            <span class="field-hint"><span></span><span><span id="experience-count">0</span> characters</span></span>
+                        </label>
+                    </div>
+                </article>
+
+                <div class="save-bar" id="save-bar">
+                    <span class="save-state" id="save-state"><i class="fa-solid fa-circle-check"></i> All changes saved</span>
+                    <div class="save-actions">
+                        <button type="button" class="btn btn-light" id="discard-btn" disabled>Discard</button>
+                        <button type="submit" class="btn btn-primary" id="save-btn">
+                            <i class="fa-solid fa-floppy-disk"></i> Save profile
+                        </button>
+                    </div>
+                </div>
+            </form>
+
+            <!-- Side -->
+            <aside class="profile-side">
+                <article class="card identity-card">
+                    <span class="avatar avatar-xl" id="profile-avatar">C</span>
+                    <h3 id="profile-name">Candidate</h3>
+                    <p id="profile-email"></p>
+
+                    <div class="identity-strength">
+                        <div class="ring" id="strength-ring">
+                            <svg viewBox="0 0 36 36" aria-hidden="true">
+                                <circle class="ring-track" cx="18" cy="18" r="15.9155"></circle>
+                                <circle class="ring-fill" cx="18" cy="18" r="15.9155"></circle>
+                            </svg>
+                            <span class="ring-label" id="strength-value">0%</span>
+                        </div>
+                        <div>
+                            <strong>Profile strength</strong>
+                            <span id="strength-text">Loading…</span>
+                        </div>
+                    </div>
+                    <ul class="checklist" id="profile-checklist"></ul>
+                </article>
+
+                <article class="card" id="cv-card">
+                    <div class="card-head">
+                        <div>
+                            <h3><i class="fa-solid fa-file-lines sec-icon"></i> Your CV</h3>
+                            <p>PDF, DOC or DOCX — up to 5 MB</p>
+                        </div>
+                    </div>
+                    <div id="cv-body"></div>
+                    <input type="file" id="cv-file-input" accept=".pdf,.doc,.docx" hidden>
+                </article>
+            </aside>
+        </div>
+
+
+    </section>
+</main>
+
+<!-- ======================= CV UPLOAD CONFIRM ======================= -->
+<div class="layer" id="cv-modal" aria-hidden="true">
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="cv-modal-title">
+        <div class="modal-head">
+            <div>
+                <span class="kicker">CV</span>
+                <h2 id="cv-modal-title">Upload CV</h2>
+                <p id="cv-modal-sub">Check the file before uploading.</p>
+            </div>
+            <button class="icon-btn" type="button" data-close aria-label="Close"><i class="fa-solid fa-xmark"></i></button>
+        </div>
+        <div class="modal-body">
+            <div class="file-row">
+                <span class="file-icon tone-red" id="cv-selected-icon"><i class="fa-solid fa-file-pdf"></i></span>
+                <div class="file-meta">
+                    <strong id="cv-selected-name">file.pdf</strong>
+                    <span id="cv-selected-size">0 KB</span>
+                </div>
+            </div>
+            <div class="alert alert-warn" id="cv-replace-note" style="margin-top:14px" hidden>
+                <i class="fa-solid fa-circle-info"></i>
+                <span>This will replace your current CV.</span>
+            </div>
+        </div>
+        <div class="modal-foot">
+            <button type="button" class="btn btn-light" data-close>Cancel</button>
+            <button type="button" class="btn btn-primary" id="cv-upload-btn"><i class="fa-solid fa-upload"></i> Upload CV</button>
+        </div>
+    </div>
+</div>
+
+<!-- Shared modals (confirm, all notifications, toasts) are added by candidate-common.js -->
+<script src="/js/validators.js"></script>
+<script src="/js/candidate-common.js"></script>
+<script src="/js/candidate-profile.js"></script>
+<script src="/js/chatbot.js"></script>
+</body>
+</html>

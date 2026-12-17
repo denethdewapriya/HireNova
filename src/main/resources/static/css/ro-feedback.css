@@ -1,0 +1,94 @@
+/* =====================================================
+   HIRENOVA — RO INTERVIEW FEEDBACK
+   Page styles. Shared theme lives in ro-common.css
+   ===================================================== */
+
+.bulk-bar {
+    display: flex; align-items: center; gap: 14px; flex-wrap: wrap;
+    padding: 10px 12px 10px 14px; margin: -4px 0 16px;
+    border: 1px solid var(--accent-100); border-radius: 14px;
+    background: var(--accent-50);
+}
+.bulk-count { font-size: 12.5px; color: var(--accent-700); font-weight: 600; margin-right: auto; }
+
+.feedback-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(330px, 1fr)); gap: 16px; }
+.feedback-grid > .empty-state { grid-column: 1 / -1; padding: 44px 16px; }
+
+.fb-card {
+    display: flex; flex-direction: column; gap: 14px;
+    padding: 18px;
+    border: 1px solid var(--border); border-radius: 16px;
+    background: var(--surface);
+    transition: border-color .2s, box-shadow .2s, transform .2s;
+    min-width: 0;
+}
+.fb-card:hover { border-color: #d9dde5; box-shadow: 0 10px 28px rgba(16, 24, 40, .07); transform: translateY(-2px); }
+.fb-card.is-selected { border-color: var(--accent-600); box-shadow: 0 0 0 3px rgba(20, 184, 166, .14); }
+.fb-card.is-recommended { background: linear-gradient(180deg, #f8f6ff, #fff 50%); }
+
+.fb-head { display: flex; align-items: center; gap: 12px; }
+.fb-check { display: grid; place-items: center; cursor: pointer; }
+.fb-check input { width: 18px; height: 18px; accent-color: var(--accent-600); cursor: pointer; }
+.fb-who { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+.fb-who strong { font-size: 15px; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.fb-who span { font-size: 12.5px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+/* Rating ring */
+.rating-ring {
+    --pct: 0; --ring: var(--muted);
+    position: relative; flex-shrink: 0;
+    width: 54px; height: 54px; border-radius: 50%;
+    display: flex; align-items: baseline; justify-content: center; padding-top: 14px;
+    background: conic-gradient(var(--ring) calc(var(--pct) * 1%), var(--border-2) 0);
+}
+.rating-ring::before { content: ""; position: absolute; inset: 5px; border-radius: 50%; background: var(--surface); }
+.rating-ring > * { position: relative; }
+.rating-ring strong { font-size: 17px; font-weight: 800; line-height: 1; letter-spacing: -.02em; }
+.rating-ring small { font-size: 9.5px; color: var(--muted); font-weight: 600; margin-left: 1px; }
+.rt-good { --ring: var(--green); }
+.rt-avg  { --ring: #f5a524; }
+.rt-low  { --ring: var(--red); }
+.rt-good strong { color: var(--green); }
+.rt-avg strong  { color: #c47f0a; }
+.rt-low strong  { color: var(--red); }
+.rating-ring-lg { width: 76px; height: 76px; padding-top: 22px; }
+.rating-ring-lg::before { inset: 7px; }
+.rating-ring-lg strong { font-size: 24px; }
+
+.fb-card .badge-row { margin-top: 0; }
+
+.fb-skills { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.fb-skills:empty { display: none; }
+.fb-skill { background: var(--surface-2); border: 1px solid var(--border-2); border-radius: 11px; padding: 8px 11px; min-width: 0; }
+.fb-skill span { display: block; font-size: 11px; color: var(--muted); }
+.fb-skill strong { display: block; font-size: 13px; font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+.fb-comment {
+    font-size: 13px; color: var(--text-2); line-height: 1.55; font-style: italic;
+    display: -webkit-box; -webkit-box-orient: vertical; overflow: hidden;
+}
+.fb-comment .muted { color: var(--muted); }
+
+.fb-foot {
+    display: flex; align-items: center; justify-content: space-between; gap: 10px;
+    padding-top: 14px; margin-top: auto; border-top: 1px solid var(--border-2);
+}
+.fb-by { font-size: 12px; color: var(--muted); min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.fb-by i { font-size: 11px; }
+
+/* Details score */
+.fb-score {
+    display: flex; align-items: center; gap: 16px;
+    padding: 16px; border-radius: 14px;
+    background: var(--surface-2); border: 1px solid var(--border-2);
+}
+.fb-score .rating-ring::before { background: var(--surface-2); }
+.fb-score > div:not(.rating-ring) > strong { display: block; font-size: 15px; }
+.fb-score > div > span { font-size: 13px; color: var(--text-2); }
+
+@media (max-width: 560px) {
+    .feedback-grid { grid-template-columns: minmax(0, 1fr); }
+    .bulk-bar .btn { width: 100%; }
+    .fb-foot { flex-wrap: wrap; }
+    .fb-foot .row-actions { margin-left: auto; }
+}

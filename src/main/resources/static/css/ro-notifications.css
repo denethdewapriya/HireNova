@@ -1,0 +1,13 @@
+/* =====================================================
+   HIRENOVA — RO NOTIFICATIONS
+   Page styles. Shared theme lives in ro-common.css
+   ===================================================== */
+
+.notif-groups { display: flex; flex-direction: column; gap: 18px; }
+.notif-groups > .empty-state { padding: 44px 16px; }
+.notif-group .section-label { margin-bottom: 6px; padding-left: 12px; }
+.notif-row { border: 1px solid transparent; }
+.notif-row.is-unread { background: var(--accent-50); border-color: var(--accent-100); }
+.notif-row.is-unread:hover { background: #e6f9f5; }
+.notif-row .feed-text small { text-transform: none; }
+.notif-groups .skel { padding: 14px 12px; }

@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HireNova | Payments</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+    <!-- Shared HireNova employer theme + page styles -->
+    <link rel="stylesheet" href="/css/employer-dashboard.css">
+    <link rel="stylesheet" href="/css/employer-payments.css">
+</head>
+
+<body>
+
+<!-- ======================= SIDEBAR ======================= -->
+<aside class="sidebar" id="sidebar">
+    <div class="brand">
+        <div class="brand-mark">H</div>
+        <div class="brand-text">Hire<span>Nova</span></div>
+        <button class="icon-btn sidebar-close" id="sidebar-close" type="button" aria-label="Close menu">
+            <i class="fa-solid fa-xmark"></i>
+        </button>
+    </div>
+
+    <p class="nav-label">Menu</p>
+
+    <nav class="sidebar-nav">
+        <a href="employer-dashboard.html" class="nav-item">
+            <i class="fa-solid fa-table-cells-large"></i><span>Dashboard</span>
+        </a>
+        <a href="recruitment-requests.html" class="nav-item">
+            <i class="fa-solid fa-briefcase"></i><span>Recruitment Requests</span>
+        </a>
+        <a href="recommended-candidates.html" class="nav-item">
+            <i class="fa-solid fa-user-group"></i><span>Recommended Candidates</span>
+            <span class="nav-badge" id="nav-candidate-badge" hidden>0</span>
+        </a>
+        <a href="employer-payments.html" class="nav-item active" aria-current="page">
+            <i class="fa-solid fa-receipt"></i><span>Payments</span>
+        </a>
+    </nav>
+
+    <div class="sidebar-bottom">
+        <a class="sidebar-account" href="employer-dashboard.html#profile">
+            <span class="avatar avatar-sm" id="sidebar-avatar">C</span>
+            <span class="sidebar-account-meta">
+                <strong id="sidebar-company-name">Loading…</strong>
+                <small id="sidebar-email"></small>
+            </span>
+        </a>
+        <button class="logout-btn" id="logout-btn" type="button">
+            <i class="fa-solid fa-arrow-right-from-bracket"></i><span>Log out</span>
+        </button>
+    </div>
+</aside>
+<div class="sidebar-backdrop" id="sidebar-backdrop"></div>
+
+
+<!-- ======================= MAIN ======================= -->
+<main class="main">
+
+    <header class="topbar">
+        <div class="topbar-left">
+            <button class="icon-btn menu-toggle" id="menu-toggle" type="button" aria-label="Open menu">
+                <i class="fa-solid fa-bars"></i>
+            </button>
+            <div>
+                <h1 class="page-title">Payments</h1>
+                <p class="page-subtitle">Premium purchases and receipts</p>
+            </div>
+        </div>
+
+        <div class="topbar-right">
+            <div class="notif-wrap">
+                <button class="icon-btn notif-btn" id="notification-btn" type="button"
+                        aria-label="Notifications" aria-expanded="false" aria-controls="notification-popup">
+                    <i class="fa-regular fa-bell"></i>
+                    <span class="notif-badge" id="notification-badge" hidden>0</span>
+                </button>
+                <div class="notif-popover" id="notification-popup" hidden>
+                    <div class="popover-head">
+                        <div>
+                            <h3>Notifications</h3>
+                            <span id="notification-summary">Loading…</span>
+                        </div>
+                        <button class="link-btn" id="mark-all-notifications" type="button">
+                            <i class="fa-solid fa-check-double"></i> Mark all read
+                        </button>
+                    </div>
+                    <div class="popover-list" id="popup-notification-list"></div>
+                    <a class="popover-foot" href="employer-dashboard.html#notifications">
+                        View all notifications <i class="fa-solid fa-arrow-right"></i>
+                    </a>
+                </div>
+            </div>
+
+            <a class="profile-btn" href="employer-dashboard.html#profile" aria-label="Open company profile">
+                <span class="avatar" id="top-avatar">C</span>
+                <span class="profile-meta">
+                    <strong id="top-company-name">Loading…</strong>
+                    <small>Employer</small>
+                </span>
+                <i class="fa-solid fa-chevron-down"></i>
+            </a>
+        </div>
+    </header>
+
+    <section class="content">
+
+        <div class="page-head">
+            <div>
+                <h2>Payments</h2>
+                <p>Your Premium purchases and receipts.</p>
+            </div>
+            <a class="btn btn-primary" href="recruitment-requests.html"><i class="fa-solid fa-crown"></i> Buy Premium</a>
+        </div>
+
+        <div class="stats-grid" id="pay-stats">
+            <div class="card stat-card"><div class="stat-top"><span class="stat-label">Total paid</span><span class="stat-icon tone-gold"><i class="fa-solid fa-sack-dollar"></i></span></div><div class="stat-value" id="stat-total">—</div><div class="stat-foot" id="stat-total-foot">&nbsp;</div></div>
+            <div class="card stat-card"><div class="stat-top"><span class="stat-label">Successful payments</span><span class="stat-icon tone-green"><i class="fa-solid fa-circle-check"></i></span></div><div class="stat-value" id="stat-paid">—</div><div class="stat-foot" id="stat-paid-foot">&nbsp;</div></div>
+            <div class="card stat-card"><div class="stat-top"><span class="stat-label">Premium now</span><span class="stat-icon tone-amber"><i class="fa-solid fa-crown"></i></span></div><div class="stat-value" id="stat-active">—</div><div class="stat-foot">jobs currently Premium</div></div>
+        </div>
+
+        <div class="card" style="margin-top:20px; padding:0; overflow:hidden">
+            <div class="pay-table-wrap" id="pay-list"><div class="loading-bar"></div></div>
+        </div>
+
+    </section>
+</main>
+
+<!-- ======================= CONFIRM DIALOG ======================= -->
+<div class="layer layer-top" id="confirm-modal" aria-hidden="true">
+    <div class="modal modal-sm" role="alertdialog" aria-modal="true" aria-labelledby="confirm-title" aria-describedby="confirm-message">
+        <div class="confirm-body">
+            <span class="confirm-icon"><i class="fa-solid fa-triangle-exclamation"></i></span>
+            <h2 id="confirm-title">Are you sure?</h2>
+            <p id="confirm-message"></p>
+        </div>
+        <div class="modal-foot">
+            <button type="button" class="btn btn-light" data-close>Cancel</button>
+            <button type="button" class="btn btn-danger" id="confirm-ok">Confirm</button>
+        </div>
+    </div>
+</div>
+
+<div class="toast-stack" id="toast-container" aria-live="polite"></div>
+
+<script src="/js/validators.js"></script>
+<script src="/js/employer-common.js"></script>
+<script src="/js/employer-payments.js"></script>
+<script src="/js/chatbot.js"></script>
+</body>
+</html>

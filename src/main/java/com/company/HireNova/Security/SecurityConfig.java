@@ -42,6 +42,7 @@ public class SecurityConfig {
                         // Spring's error page must stay reachable, otherwise a normal
                         // error (e.g. 404) would turn into a 401 and log the user out
                         .requestMatchers("/error").permitAll()
+                        .requestMatchers(HttpMethod.GET, "/", "/*.html", "/css/**", "/js/**", "/favicon.ico").permitAll()
 
 
                         // Employer public

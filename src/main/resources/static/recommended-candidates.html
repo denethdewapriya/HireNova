@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HireNova | Recommended Candidates</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+    <!-- Shared HireNova employer theme + page styles -->
+    <link rel="stylesheet" href="/css/employer-dashboard.css">
+    <link rel="stylesheet" href="/css/recommended-candidates.css">
+</head>
+
+<body>
+
+<!-- ======================= SIDEBAR ======================= -->
+<aside class="sidebar" id="sidebar">
+    <div class="brand">
+        <div class="brand-mark">H</div>
+        <div class="brand-text">Hire<span>Nova</span></div>
+        <button class="icon-btn sidebar-close" id="sidebar-close" type="button" aria-label="Close menu">
+            <i class="fa-solid fa-xmark"></i>
+        </button>
+    </div>
+
+    <p class="nav-label">Menu</p>
+
+    <nav class="sidebar-nav">
+        <a href="employer-dashboard.html" class="nav-item">
+            <i class="fa-solid fa-table-cells-large"></i><span>Dashboard</span>
+        </a>
+        <a href="recruitment-requests.html" class="nav-item">
+            <i class="fa-solid fa-briefcase"></i><span>Recruitment Requests</span>
+        </a>
+        <a href="recommended-candidates.html" class="nav-item active" aria-current="page">
+            <i class="fa-solid fa-user-group"></i><span>Recommended Candidates</span>
+            <span class="nav-badge" id="nav-candidate-badge" hidden>0</span>
+        </a>
+        <a href="employer-payments.html" class="nav-item">
+            <i class="fa-solid fa-receipt"></i><span>Payments</span>
+        </a>
+    </nav>
+
+    <div class="sidebar-bottom">
+        <a class="sidebar-account" href="employer-dashboard.html#profile">
+            <span class="avatar avatar-sm" id="sidebar-avatar">C</span>
+            <span class="sidebar-account-meta">
+                <strong id="sidebar-company-name">Loading…</strong>
+                <small id="sidebar-email"></small>
+            </span>
+        </a>
+        <button class="logout-btn" id="logout-btn" type="button">
+            <i class="fa-solid fa-arrow-right-from-bracket"></i><span>Log out</span>
+        </button>
+    </div>
+</aside>
+<div class="sidebar-backdrop" id="sidebar-backdrop"></div>
+
+
+<!-- ======================= MAIN ======================= -->
+<main class="main">
+
+    <header class="topbar">
+        <div class="topbar-left">
+            <button class="icon-btn menu-toggle" id="menu-toggle" type="button" aria-label="Open menu">
+                <i class="fa-solid fa-bars"></i>
+            </button>
+            <div>
+                <h1 class="page-title">Recommended Candidates</h1>
+                <p class="page-subtitle">Recommended by your HireNova Recruitment Officer</p>
+            </div>
+        </div>
+
+        <div class="topbar-right">
+            <div class="notif-wrap">
+                <button class="icon-btn notif-btn" id="notification-btn" type="button"
+                        aria-label="Notifications" aria-expanded="false" aria-controls="notification-popup">
+                    <i class="fa-regular fa-bell"></i>
+                    <span class="notif-badge" id="notification-badge" hidden>0</span>
+                </button>
+                <div class="notif-popover" id="notification-popup" hidden>
+                    <div class="popover-head">
+                        <div>
+                            <h3>Notifications</h3>
+                            <span id="notification-summary">Loading…</span>
+                        </div>
+                        <button class="link-btn" id="mark-all-notifications" type="button">
+                            <i class="fa-solid fa-check-double"></i> Mark all read
+                        </button>
+                    </div>
+                    <div class="popover-list" id="popup-notification-list"></div>
+                    <a class="popover-foot" href="employer-dashboard.html#notifications">
+                        View all notifications <i class="fa-solid fa-arrow-right"></i>
+                    </a>
+                </div>
+            </div>
+
+            <a class="profile-btn" href="employer-dashboard.html#profile" aria-label="Open company profile">
+                <span class="avatar" id="top-avatar">C</span>
+                <span class="profile-meta">
+                    <strong id="top-company-name">Loading…</strong>
+                    <small>Employer</small>
+                </span>
+                <i class="fa-solid fa-chevron-down"></i>
+            </a>
+        </div>
+    </header>
+
+
+    <section class="content">
+
+        <div class="page-head">
+            <div>
+                <h2>Candidates ready for your decision</h2>
+                <p>Review interview results, then hire or reject each candidate.</p>
+            </div>
+        </div>
+
+        <!-- Stats -->
+        <div class="stats-grid">
+            <article class="stat-card">
+                <div class="stat-top">
+                    <span class="stat-label">Awaiting decision</span>
+                    <span class="stat-icon tone-violet"><i class="fa-solid fa-user-check"></i></span>
+                </div>
+                <strong class="stat-value" id="stat-count">0</strong>
+                <span class="stat-foot">Recommended candidates</span>
+            </article>
+            <article class="stat-card">
+                <div class="stat-top">
+                    <span class="stat-label">Interviewed</span>
+                    <span class="stat-icon tone-blue"><i class="fa-solid fa-comments"></i></span>
+                </div>
+                <strong class="stat-value" id="stat-rated">0</strong>
+                <span class="stat-foot">With an interview rating</span>
+            </article>
+            <article class="stat-card">
+                <div class="stat-top">
+                    <span class="stat-label">Average rating</span>
+                    <span class="stat-icon tone-gold"><i class="fa-solid fa-star"></i></span>
+                </div>
+                <strong class="stat-value" id="stat-average">—</strong>
+                <span class="stat-foot">Out of 5</span>
+            </article>
+            <article class="stat-card">
+                <div class="stat-top">
+                    <span class="stat-label">CV available</span>
+                    <span class="stat-icon tone-green"><i class="fa-solid fa-file-lines"></i></span>
+                </div>
+                <strong class="stat-value" id="stat-cv">0</strong>
+                <span class="stat-foot">Candidates with a CV</span>
+            </article>
+        </div>
+
+        <!-- List -->
+        <article class="card">
+            <div class="toolbar">
+                <label class="search-box">
+                    <i class="fa-solid fa-magnifying-glass"></i>
+                    <input id="search-input" type="search" placeholder="Search name, email, job or skills…" aria-label="Search candidates">
+                </label>
+                <select id="job-filter" class="select-sm" aria-label="Filter by job">
+                    <option value="">All positions</option>
+                </select>
+                <select id="sort-select" class="select-sm" aria-label="Sort candidates">
+                    <option value="rating">Highest rating</option>
+                    <option value="name">Name (A–Z)</option>
+                    <option value="job">Job title</option>
+                </select>
+            </div>
+
+            <div class="candidate-grid" id="candidate-grid"></div>
+        </article>
+    </section>
+</main>
+
+
+<!-- ======================= DETAILS MODAL ======================= -->
+<div class="layer" id="details-modal" aria-hidden="true">
+    <div class="modal modal-lg" role="dialog" aria-modal="true" aria-labelledby="details-name">
+        <div class="cand-hero">
+            <button class="icon-btn icon-btn-dark close-btn" type="button" data-close aria-label="Close">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+            <div class="cand-hero-inner">
+                <span class="avatar avatar-xl" id="details-avatar">C</span>
+                <div class="cand-hero-text">
+                    <span class="kicker" id="details-job">Candidate</span>
+                    <h2 id="details-name">Candidate</h2>
+                    <p id="details-email"></p>
+                </div>
+                <div class="hero-score" id="details-score" hidden>
+                    <strong id="details-score-value">—</strong>
+                    <span>/ 5</span>
+                </div>
+            </div>
+        </div>
+        <div class="modal-body" id="details-body"></div>
+        <div class="modal-foot" id="details-actions"></div>
+    </div>
+</div>
+
+
+<!-- ======================= CONFIRM DIALOG ======================= -->
+<div class="layer layer-top" id="confirm-modal" aria-hidden="true">
+    <div class="modal modal-sm" role="alertdialog" aria-modal="true" aria-labelledby="confirm-title" aria-describedby="confirm-message">
+        <div class="confirm-body">
+            <span class="confirm-icon"><i class="fa-solid fa-triangle-exclamation"></i></span>
+            <h2 id="confirm-title">Are you sure?</h2>
+            <p id="confirm-message"></p>
+        </div>
+        <div class="modal-foot">
+            <button type="button" class="btn btn-light" data-close>Cancel</button>
+            <button type="button" class="btn btn-danger" id="confirm-ok">Confirm</button>
+        </div>
+    </div>
+</div>
+
+<div class="toast-stack" id="toast-container" aria-live="polite"></div>
+
+<script src="/js/employer-common.js"></script>
+<script src="/js/recommended-candidates.js"></script>
+<script src="/js/chatbot.js"></script>
+</body>
+</html>

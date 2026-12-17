@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HireNova | Recruitment Solutions</title>
+    <meta name="description" content="HireNova connects employers, recruitment officers, interviewers and candidates on one modern recruitment platform.">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="preconnect" href="https://images.unsplash.com">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+<!-- ======================= NAVBAR ======================= -->
+<nav class="navbar" id="navbar">
+    <div class="container">
+        <a href="index.html" class="logo" aria-label="HireNova home">
+            <span class="logo-mark">H</span><span class="logo-word">Hire<em>Nova</em></span>
+        </a>
+
+        <div class="nav-links">
+            <a href="#how-it-works">How it works</a>
+            <a href="#employers">For employers</a>
+            <a href="#candidates">For candidates</a>
+            <a href="#industries">Industries</a>
+        </div>
+
+        <div class="nav-actions">
+            <a href="login.html" class="nav-login">Log in</a>
+            <a href="register.html" class="primary-btn nav-btn">Get started</a>
+            <button class="menu-toggle" id="menu-toggle" type="button" aria-label="Open menu" aria-expanded="false">
+                <i class="fa-solid fa-bars"></i>
+            </button>
+        </div>
+    </div>
+</nav>
+
+<div class="mobile-menu" id="mobile-menu" hidden>
+    <a href="#how-it-works">How it works</a>
+    <a href="#employers">For employers</a>
+    <a href="#candidates">For candidates</a>
+    <a href="#industries">Industries</a>
+    <a href="login.html">Log in</a>
+    <a href="staff-login.html">Staff login</a>
+    <a href="register.html" class="primary-btn">Get started</a>
+</div>
+
+
+<!-- ======================= HERO ======================= -->
+<header class="hero">
+    <div class="container">
+
+        <div class="hero-content">
+            <div class="badge"><b>HireNova</b> Start your journy with us </div>
+
+            <h1>
+                Connecting great <span class="serif grad-text">talent</span><br>
+                with great companies.
+            </h1>
+
+            <p>
+                HireNova brings employers, recruitment officers, interviewers and candidates
+                together on one platform — from the first job request to the final hire.
+            </p>
+
+            <div class="hero-buttons">
+                <a href="register.html" class="primary-btn">Get started free <i class="fa-solid fa-arrow-right"></i></a>
+                <a href="login.html" class="secondary-btn"><i class="fa-regular fa-user"></i> Sign in</a>
+            </div>
+
+            <div class="hero-trust">
+                <div class="avatar-stack">
+                    <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=96&q=80" alt="" loading="lazy" onerror="this.style.display='none'">
+                    <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=96&q=80" alt="" loading="lazy" onerror="this.style.display='none'">
+                    <img src="https://images.unsplash.com/photo-1438761681033-6461ffad8d80?auto=format&fit=crop&w=96&q=80" alt="" loading="lazy" onerror="this.style.display='none'">
+                    <img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=96&q=80" alt="" loading="lazy" onerror="this.style.display='none'">
+                </div>
+                <p><strong>Every candidate is interviewed</strong><br>before being recommended to an employer.</p>
+            </div>
+
+            <div class="staff-login-link">
+                <span>HireNova staff?</span>
+                <a href="staff-login.html">Staff login →</a>
+            </div>
+        </div>
+
+        <div class="hero-visual" aria-hidden="true">
+            <div class="photo-frame photo-main">
+                <img src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&w=1100&q=80" alt="A team collaborating around a laptop" fetchpriority="high" onerror="this.style.display='none'">
+            </div>
+            <div class="photo-frame photo-small">
+                <img src="https://images.unsplash.com/photo-1573497019940-1c28c88b4f3e?auto=format&fit=crop&w=420&q=80" alt="A smiling professional" loading="lazy" onerror="this.style.display='none'">
+            </div>
+
+            <div class="float-card fc-match">
+                <span class="fc-icon tone-primary"><i class="fa-solid fa-bullseye"></i></span>
+                <div><strong>Software Engineer</strong><small>Skills match</small></div>
+                <span class="fc-pill">92%</span>
+            </div>
+
+            <div class="float-card fc-interview">
+                <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=96&q=80" alt="" loading="lazy" onerror="this.style.display='none'">
+                <div><strong>Interview scheduled</strong><small>Tomorrow · 10:00 AM</small></div>
+            </div>
+
+            <div class="float-card fc-hired">
+                <span class="fc-icon tone-teal"><i class="fa-solid fa-circle-check"></i></span>
+                <div><strong>Candidate hired</strong><small>Offer accepted</small></div>
+            </div>
+        </div>
+
+    </div>
+</header>
+
+
+<!-- ======================= PARTNER BRANDS =======================
+     Placeholder brand names and logos — replace them with your
+     real partner companies' logos (with their permission).        -->
+<section class="brands" aria-label="Companies that hire with HireNova">
+    <div class="container">
+        <p class="brands-title">Brands that hire with us</p>
+        <div class="marquee">
+            <div class="marquee-track">
+                <span class="brand-logo"><svg viewBox="0 0 32 32" fill="none"><circle cx="16" cy="16" r="13" stroke="currentColor" stroke-width="3"/><circle cx="16" cy="16" r="5" fill="currentColor"/></svg>Lumora</span>
+                <span class="brand-logo"><svg viewBox="0 0 32 32" fill="currentColor"><path d="M16 3 27 22H5z"/><rect x="14" y="22" width="4" height="7" rx="1"/></svg>Cedarline</span>
+                <span class="brand-logo"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M5 25c6-12 16-12 22-18"/><circle cx="27" cy="7" r="2.5" fill="currentColor"/></svg>Brightpath</span>
+                <span class="brand-logo"><svg viewBox="0 0 32 32" fill="currentColor"><path d="M4 6h7l5 12 5-12h7L19 27h-6z"/></svg>Veltrix</span>
+                <span class="brand-logo"><svg viewBox="0 0 32 32" fill="currentColor"><rect x="4" y="14" width="6" height="14" rx="2"/><rect x="13" y="8" width="6" height="20" rx="2"/><rect x="22" y="3" width="6" height="25" rx="2"/></svg>Oakridge <span class="light">Group</span></span>
+                <span class="brand-logo"><svg viewBox="0 0 32 32" fill="currentColor"><path d="M10 25a7 7 0 1 1 2-13.7A8 8 0 0 1 27 15a5 5 0 0 1-1 10z"/></svg>Nimbus <span class="light">Tech</span></span>
+                <span class="brand-logo"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M16 4v24M8 12h16M5 20c2 6 20 6 22 0"/></svg>Harbor <span class="light">&amp; Co</span></span>
+                <span class="brand-logo"><svg viewBox="0 0 32 32" fill="currentColor"><path d="M16 29S4 21 4 12a6 6 0 0 1 12-2 6 6 0 0 1 12 2c0 9-12 17-12 17z"/></svg>Solace <span class="light">Health</span></span>
+                <span class="brand-logo"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="3"><rect x="5" y="5" width="22" height="22" rx="6"/><path d="M19 19l6 6" stroke-linecap="round"/></svg>Quanta <span class="light">Finance</span></span>
+                <span aria-hidden="true" style="display:contents">
+                <span class="brand-logo"><svg viewBox="0 0 32 32" fill="none"><circle cx="16" cy="16" r="13" stroke="currentColor" stroke-width="3"/><circle cx="16" cy="16" r="5" fill="currentColor"/></svg>Lumora</span>
+                <span class="brand-logo"><svg viewBox="0 0 32 32" fill="currentColor"><path d="M16 3 27 22H5z"/><rect x="14" y="22" width="4" height="7" rx="1"/></svg>Cedarline</span>
+                <span class="brand-logo"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M5 25c6-12 16-12 22-18"/><circle cx="27" cy="7" r="2.5" fill="currentColor"/></svg>Brightpath</span>
+                <span class="brand-logo"><svg viewBox="0 0 32 32" fill="currentColor"><path d="M4 6h7l5 12 5-12h7L19 27h-6z"/></svg>Veltrix</span>
+                <span class="brand-logo"><svg viewBox="0 0 32 32" fill="currentColor"><rect x="4" y="14" width="6" height="14" rx="2"/><rect x="13" y="8" width="6" height="20" rx="2"/><rect x="22" y="3" width="6" height="25" rx="2"/></svg>Oakridge <span class="light">Group</span></span>
+                <span class="brand-logo"><svg viewBox="0 0 32 32" fill="currentColor"><path d="M10 25a7 7 0 1 1 2-13.7A8 8 0 0 1 27 15a5 5 0 0 1-1 10z"/></svg>Nimbus <span class="light">Tech</span></span>
+                <span class="brand-logo"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M16 4v24M8 12h16M5 20c2 6 20 6 22 0"/></svg>Harbor <span class="light">&amp; Co</span></span>
+                <span class="brand-logo"><svg viewBox="0 0 32 32" fill="currentColor"><path d="M16 29S4 21 4 12a6 6 0 0 1 12-2 6 6 0 0 1 12 2c0 9-12 17-12 17z"/></svg>Solace <span class="light">Health</span></span>
+                <span class="brand-logo"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="3"><rect x="5" y="5" width="22" height="22" rx="6"/><path d="M19 19l6 6" stroke-linecap="round"/></svg>Quanta <span class="light">Finance</span></span>
+                </span>
+            </div>
+        </div>
+    </div>
+</section>
+
+
+<!-- ======================= ROLES ======================= -->
+<section class="block">
+    <div class="container">
+        <div class="section-head reveal">
+            <span class="eyebrow">One platform, four roles</span>
+            <h2>Everyone in the hiring process, <span class="serif grad-text">working together</span></h2>
+            <p>Each person gets a workspace designed for exactly what they need to do.</p>
+        </div>
+
+        <div class="role-grid">
+            <article class="role-card reveal">
+                <span class="r-icon tone-primary"><i class="fa-solid fa-building"></i></span>
+                <h3>Employers</h3>
+                <p>Post recruitment requests and review candidates who have already been interviewed.</p>
+                <ul>
+                    <li><i class="fa-solid fa-check"></i>Create and track requests</li>
+                    <li><i class="fa-solid fa-check"></i>Premium boost for urgent roles</li>
+                    <li><i class="fa-solid fa-check"></i>Hire in one click</li>
+                </ul>
+            </article>
+            <article class="role-card reveal">
+                <span class="r-icon tone-teal"><i class="fa-solid fa-user-graduate"></i></span>
+                <h3>Candidates</h3>
+                <p>Discover roles in your industry, apply with your CV and follow every step.</p>
+                <ul>
+                    <li><i class="fa-solid fa-check"></i>Jobs matched to your skills</li>
+                    <li><i class="fa-solid fa-check"></i>Live application tracking</li>
+                    <li><i class="fa-solid fa-check"></i>Instant notifications</li>
+                </ul>
+            </article>
+            <article class="role-card reveal">
+                <span class="r-icon tone-violet"><i class="fa-solid fa-user-tie"></i></span>
+                <h3>Recruitment officers</h3>
+                <p>Approve requests, shortlist applicants and coordinate interviews.</p>
+                <ul>
+                    <li><i class="fa-solid fa-check"></i>Review employer requests</li>
+                    <li><i class="fa-solid fa-check"></i>Shortlist applicants</li>
+                    <li><i class="fa-solid fa-check"></i>Schedule interviews</li>
+                </ul>
+            </article>
+            <article class="role-card reveal">
+                <span class="r-icon tone-sky"><i class="fa-solid fa-comments"></i></span>
+                <h3>Interviewers</h3>
+                <p>Run interviews, rate candidates and recommend the best fit.</p>
+                <ul>
+                    <li><i class="fa-solid fa-check"></i>Structured feedback</li>
+                    <li><i class="fa-solid fa-check"></i>Ratings out of 5</li>
+                    <li><i class="fa-solid fa-check"></i>Clear recommendations</li>
+                </ul>
+            </article>
+        </div>
+    </div>
+</section>
+
+
+<!-- ======================= HOW IT WORKS ======================= -->
+<section class="block" id="how-it-works" style="padding-top:20px">
+    <div class="container steps-wrap">
+        <div>
+            <div class="section-head reveal" style="text-align:left;margin:0 0 30px">
+                <span class="eyebrow">How it works</span>
+                <h2>From request to <span class="serif grad-text">hire</span> in four steps</h2>
+            </div>
+
+            <div class="steps">
+                <div class="step reveal">
+                    <span class="step-num">1</span>
+                    <div><h3>Employer posts a request</h3><p>Job title, skills, vacancies and a deadline — in a couple of minutes.</p></div>
+                </div>
+                <div class="step reveal">
+                    <span class="step-num">2</span>
+                    <div><h3>HireNova reviews and publishes</h3><p>A recruitment officer approves it and it goes live to candidates in that industry.</p></div>
+                </div>
+                <div class="step reveal">
+                    <span class="step-num">3</span>
+                    <div><h3>Candidates apply and interview</h3><p>Shortlisted applicants are interviewed and rated by HireNova interviewers.</p></div>
+                </div>
+                <div class="step reveal">
+                    <span class="step-num">4</span>
+                    <div><h3>Employer makes the final call</h3><p>Only recommended candidates reach the employer — hire or reject in one click.</p></div>
+                </div>
+            </div>
+        </div>
+
+        <div class="steps-photo reveal">
+            <img src="https://images.unsplash.com/photo-1556761175-5973dc0f32e7?auto=format&fit=crop&w=900&q=80" alt="A hiring team in a meeting" loading="lazy" onerror="this.style.display='none'">
+            <div class="photo-caption">
+                <span class="fc-icon tone-violet" style="width:42px;height:42px;border-radius:12px;display:grid;place-items:center"><i class="fa-solid fa-star"></i></span>
+                <div><strong>Interview-backed recommendations</strong><small>Ratings and feedback on every candidate</small></div>
+            </div>
+        </div>
+    </div>
+</section>
+
+
+<!-- ======================= EMPLOYERS / CANDIDATES ======================= -->
+<section class="block" style="padding-top:20px">
+    <div class="container">
+
+        <div class="split" id="employers">
+            <div class="split-media reveal">
+                <div class="photo"><img src="https://images.unsplash.com/photo-1600880292203-757bb62b4baf?auto=format&fit=crop&w=1000&q=80" alt="Employers discussing candidates" loading="lazy" onerror="this.style.display='none'"></div>
+                <div class="float-card fc-a">
+                    <span class="fc-icon tone-teal"><i class="fa-solid fa-user-check"></i></span>
+                    <div><strong>3 candidates recommended</strong><small>Ready for your decision</small></div>
+                </div>
+            </div>
+            <div class="split-text reveal">
+                <span class="eyebrow">For employers</span>
+                <h2>Hire faster with candidates who are <span class="serif grad-text">already vetted</span></h2>
+                <p>Tell us who you need. HireNova handles the shortlisting and interviews, so you only review the strongest people.</p>
+                <ul class="check-list">
+                    <li><i class="fa-solid fa-check"></i><div><strong>Recruitment requests in minutes</strong><span>Skills, vacancies, salary range and deadline in one simple form.</span></div></li>
+                    <li><i class="fa-solid fa-check"></i><div><strong>Premium packages</strong><span>Give urgent roles priority handling from our recruitment team.</span></div></li>
+                    <li><i class="fa-solid fa-check"></i><div><strong>Interview ratings and feedback</strong><span>See exactly why each candidate was recommended.</span></div></li>
+                </ul>
+                <a href="register.html" class="primary-btn">Start hiring <i class="fa-solid fa-arrow-right"></i></a>
+            </div>
+        </div>
+
+        <div class="split reverse" id="candidates">
+            <div class="split-media reveal">
+                <div class="photo"><img src="https://images.unsplash.com/photo-1521737604893-d14cc237f11d?auto=format&fit=crop&w=1000&q=80" alt="Candidates working on laptops" loading="lazy" onerror="this.style.display='none'"></div>
+                <div class="float-card fc-b">
+                    <span class="fc-icon tone-primary"><i class="fa-solid fa-paper-plane"></i></span>
+                    <div><strong>Application sent</strong><small>We'll keep you updated</small></div>
+                </div>
+            </div>
+            <div class="split-text reveal">
+                <span class="eyebrow">For candidates</span>
+                <h2>Find roles that fit <span class="serif grad-text">your skills</span></h2>
+                <p>Build your profile once, upload your CV, and apply to roles in your industry — then follow every step in real time.</p>
+                <ul class="check-list">
+                    <li><i class="fa-solid fa-check"></i><div><strong>Jobs matched to your skills</strong><span>See a match score on every role before you apply.</span></div></li>
+                    <li><i class="fa-solid fa-check"></i><div><strong>Know where you stand</strong><span>Applied, shortlisted, interview, recommended, hired — always visible.</span></div></li>
+                    <li><i class="fa-solid fa-check"></i><div><strong>Never miss an update</strong><span>Notifications the moment something changes.</span></div></li>
+                </ul>
+                <a href="register.html" class="primary-btn">Create your profile <i class="fa-solid fa-arrow-right"></i></a>
+            </div>
+        </div>
+
+    </div>
+</section>
+
+
+<!-- ======================= INDUSTRIES ======================= -->
+<section class="block" id="industries" style="padding-top:20px">
+    <div class="container">
+        <div class="section-head reveal">
+            <span class="eyebrow">Industries</span>
+            <h2>Talent for every <span class="serif grad-text">industry</span></h2>
+            <p>Candidates see roles from their own industry, so every match is relevant.</p>
+        </div>
+        <div class="industry-cloud reveal">
+            <span><i class="fa-solid fa-laptop-code"></i>Information Technology</span>
+            <span><i class="fa-solid fa-coins"></i>Banking &amp; Finance</span>
+            <span><i class="fa-solid fa-heart-pulse"></i>Healthcare</span>
+            <span><i class="fa-solid fa-graduation-cap"></i>Education</span>
+            <span><i class="fa-solid fa-industry"></i>Manufacturing</span>
+            <span><i class="fa-solid fa-bag-shopping"></i>Retail</span>
+            <span><i class="fa-solid fa-plane"></i>Tourism &amp; Hospitality</span>
+            <span><i class="fa-solid fa-truck-fast"></i>Logistics</span>
+            <span><i class="fa-solid fa-helmet-safety"></i>Construction</span>
+            <span><i class="fa-solid fa-bullhorn"></i>Marketing</span>
+        </div>
+    </div>
+</section>
+
+
+<!-- ======================= CTA ======================= -->
+<section style="padding: 0 0 20px">
+    <div class="container">
+        <div class="cta-band reveal">
+            <div>
+                <span class="eyebrow" style="color:#c4b5fd">Get started</span>
+                <h2>Ready to hire — or <span class="serif">get hired?</span></h2>
+                <p>Create your free HireNova account in less than two minutes.</p>
+            </div>
+            <div class="cta-actions">
+                <a class="cta-choice" href="register.html">
+                    <span class="c-icon"><i class="fa-solid fa-building"></i></span>
+                    <div><strong>I'm hiring</strong><small>Create an employer account</small></div>
+                    <i class="fa-solid fa-arrow-right"></i>
+                </a>
+                <a class="cta-choice" href="register.html">
+                    <span class="c-icon"><i class="fa-solid fa-user-graduate"></i></span>
+                    <div><strong>I'm looking for a job</strong><small>Create a candidate account</small></div>
+                    <i class="fa-solid fa-arrow-right"></i>
+                </a>
+            </div>
+        </div>
+    </div>
+</section>
+
+
+<!-- ======================= FOOTER ======================= -->
+<footer class="site-footer">
+    <div class="container">
+        <div class="footer-grid">
+            <div>
+                <a href="index.html" class="logo"><span class="logo-mark">H</span><span class="logo-word">Hire<em>Nova</em></span></a>
+                <p>Modern recruitment solutions connecting great talent with great companies.</p>
+            </div>
+            <div>
+                <h4>Platform</h4>
+                <ul>
+                    <li><a href="#how-it-works">How it works</a></li>
+                    <li><a href="#employers">For employers</a></li>
+                    <li><a href="#candidates">For candidates</a></li>
+                </ul>
+            </div>
+            <div>
+                <h4>Account</h4>
+                <ul>
+                    <li><a href="login.html">Log in</a></li>
+                    <li><a href="register.html">Create account</a></li>
+                    <li><a href="staff-login.html">Staff login</a></li>
+                </ul>
+            </div>
+            <div>
+                <h4>Explore</h4>
+                <ul>
+                    <li><a href="#industries">Industries</a></li>
+                    <li><a href="register.html">Post a job</a></li>
+                    <li><a href="register.html">Find a job</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <span>© <span id="year">2026</span> HireNova Recruitment Solutions</span>
+            <span>Photos: Unsplash</span>
+        </div>
+    </div>
+</footer>
+
+<script src="js/site.js"></script>
+<script src="js/chatbot.js"></script>
+</body>
+</html>

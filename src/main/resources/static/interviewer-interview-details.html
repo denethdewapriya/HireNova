@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Interview Details | HireNova</title>
+    <script>
+        // Interview details now open as a popup on "My Interviews".
+        // This page only forwards old links:  interviewer-interview-details.html?id=12
+        (function () {
+            var id = new URLSearchParams(window.location.search).get("id");
+            window.location.replace("interviewer-interviews.html" + (id ? "?view=" + encodeURIComponent(id) : ""));
+        })();
+    </script>
+</head>
+<body>
+    <p style="font-family:sans-serif;padding:24px">Opening interview… <a href="interviewer-interviews.html">Continue</a></p>
+</body>
+</html>

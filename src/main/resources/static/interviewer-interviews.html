@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Interviews | HireNova</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+    <!-- Shared HireNova Interviewer theme + page styles -->
+    <link rel="stylesheet" href="css/interviewer-common.css">
+    <link rel="stylesheet" href="css/interviewer-interviews.css">
+</head>
+
+<body class="interviewer">
+
+<!-- ======================= SIDEBAR ======================= -->
+<aside class="sidebar" id="sidebar">
+    <div class="brand">
+        <div class="brand-mark">H</div>
+        <div class="brand-text">Hire<span>Nova</span></div>
+        <button class="icon-btn sidebar-close" id="sidebar-close" type="button" aria-label="Close menu">
+            <i class="fa-solid fa-xmark"></i>
+        </button>
+    </div>
+
+    <p class="nav-label">Interviewer</p>
+
+    <nav class="sidebar-nav">
+        <a href="interviewer-dashboard.html" class="nav-item">
+            <i class="fa-solid fa-table-cells-large"></i><span>Dashboard</span>
+        </a>
+        <a href="interviewer-interviews.html" class="nav-item active" aria-current="page">
+            <i class="fa-solid fa-calendar-check"></i><span>My Interviews</span>
+        </a>
+        <a href="interviewer-feedback.html" class="nav-item">
+            <i class="fa-solid fa-comment-dots"></i><span>Interview Feedback</span>
+            <span class="nav-badge" id="nav-feedback-badge" hidden title="Completed interviews waiting for feedback">0</span>
+        </a>
+        <a href="interviewer-profile.html" class="nav-item">
+            <i class="fa-solid fa-user"></i><span>My Profile</span>
+        </a>
+    </nav>
+
+    <div class="sidebar-bottom">
+        <a class="sidebar-account" href="interviewer-profile.html">
+            <span class="avatar avatar-sm" id="sidebar-avatar">IV</span>
+            <span class="sidebar-account-meta">
+                <strong id="sidebar-user-name">Interviewer</strong>
+                <small id="sidebar-email"></small>
+            </span>
+        </a>
+        <button class="logout-btn" id="logout-btn" type="button">
+            <i class="fa-solid fa-arrow-right-from-bracket"></i><span>Log out</span>
+        </button>
+    </div>
+</aside>
+<div class="sidebar-backdrop" id="sidebar-backdrop"></div>
+
+<!-- ======================= MAIN ======================= -->
+<main class="main">
+
+    <header class="topbar">
+        <div class="topbar-left">
+            <button class="icon-btn menu-toggle" id="menu-toggle" type="button" aria-label="Open menu">
+                <i class="fa-solid fa-bars"></i>
+            </button>
+            <div>
+                <h1 class="page-title">My Interviews</h1>
+                <p class="page-subtitle">Start, complete and review your interviews</p>
+            </div>
+        </div>
+
+        <div class="topbar-right">
+            <div class="notif-wrap">
+                <button class="icon-btn notif-btn" id="notification-btn" type="button"
+                        aria-label="Notifications" aria-expanded="false" aria-controls="notification-popup">
+                    <i class="fa-regular fa-bell"></i>
+                    <span class="notif-badge" id="notification-badge" hidden>0</span>
+                </button>
+                <div class="notif-popover" id="notification-popup" hidden>
+                    <div class="popover-head">
+                        <div>
+                            <h3>Notifications</h3>
+                            <span id="notification-summary">Loading…</span>
+                        </div>
+                        <button class="link-btn" id="mark-all-notifications" type="button">
+                            <i class="fa-solid fa-check-double"></i> Mark all read
+                        </button>
+                    </div>
+                    <div class="popover-list" id="popup-notification-list"></div>
+                    <button class="popover-foot" type="button" data-open-notifications>
+                        View all notifications <i class="fa-solid fa-arrow-right"></i>
+                    </button>
+                </div>
+            </div>
+
+            <a class="profile-btn" href="interviewer-profile.html" aria-label="Open my profile">
+                <span class="avatar" id="top-avatar">IV</span>
+                <span class="profile-meta">
+                    <strong id="top-user-name">Interviewer</strong>
+                    <small>Interviewer</small>
+                </span>
+                <i class="fa-solid fa-chevron-right"></i>
+            </a>
+        </div>
+    </header>
+
+    <section class="content">
+        <div class="page-head">
+            <div>
+                <h2>My interviews</h2>
+                <p>Start, complete and review every interview assigned to you.</p>
+            </div>
+            <button class="btn btn-light" id="refresh-btn" type="button">
+                <i class="fa-solid fa-rotate"></i> Refresh
+            </button>
+        </div>
+
+        <div class="stats-grid">
+            <article class="stat-card">
+                <div class="stat-top">
+                    <span class="stat-label">Total interviews</span>
+                    <span class="stat-icon tone-accent"><i class="fa-solid fa-calendar"></i></span>
+                </div>
+                <strong class="stat-value" id="stat-total">0</strong>
+                <span class="stat-foot">Assigned to you</span>
+            </article>
+            <article class="stat-card">
+                <div class="stat-top">
+                    <span class="stat-label">Scheduled</span>
+                    <span class="stat-icon tone-blue"><i class="fa-solid fa-calendar-check"></i></span>
+                </div>
+                <strong class="stat-value" id="stat-scheduled">0</strong>
+                <span class="stat-foot" id="stat-scheduled-foot">Waiting to start</span>
+            </article>
+            <article class="stat-card">
+                <div class="stat-top">
+                    <span class="stat-label">In progress</span>
+                    <span class="stat-icon tone-amber"><i class="fa-solid fa-circle-play"></i></span>
+                </div>
+                <strong class="stat-value" id="stat-progress">0</strong>
+                <span class="stat-foot">Happening now</span>
+            </article>
+            <article class="stat-card">
+                <div class="stat-top">
+                    <span class="stat-label">Completed</span>
+                    <span class="stat-icon tone-green"><i class="fa-solid fa-circle-check"></i></span>
+                </div>
+                <strong class="stat-value" id="stat-completed">0</strong>
+                <span class="stat-foot" id="stat-completed-foot">Finished interviews</span>
+            </article>
+        </div>
+
+        <article class="card">
+            <div class="toolbar">
+                <label class="search-box">
+                    <i class="fa-solid fa-magnifying-glass"></i>
+                    <input id="search-input" type="search" placeholder="Search candidate, email or job title…" aria-label="Search interviews">
+                </label>
+                <select id="type-select" class="select-sm" aria-label="Filter by interview type">
+                    <option value="">All types</option>
+                    <option value="Online">Online</option>
+                    <option value="Onsite">Onsite</option>
+                    <option value="Phone">Phone</option>
+                </select>
+                <select id="sort-select" class="select-sm" aria-label="Sort interviews">
+                    <option value="smart">Upcoming first</option>
+                    <option value="soonest">Date (oldest first)</option>
+                    <option value="latest">Date (newest first)</option>
+                    <option value="name">Candidate (A–Z)</option>
+                </select>
+            </div>
+
+            <div class="filter-tabs" id="status-filters" role="tablist" aria-label="Filter by status"></div>
+
+            <div class="interview-list" id="interview-list"></div>
+        </article>
+    </section>
+</main>
+
+<!-- ======================= INTERVIEW DETAILS MODAL ======================= -->
+<div class="layer" id="iv-modal" aria-hidden="true">
+    <div class="modal modal-lg" role="dialog" aria-modal="true" aria-labelledby="iv-title">
+        <div class="modal-head">
+            <div class="modal-identity" id="iv-identity">
+                <div><span class="kicker">Interview</span><h2 id="iv-title">Loading…</h2></div>
+            </div>
+            <button class="icon-btn" type="button" data-close aria-label="Close"><i class="fa-solid fa-xmark"></i></button>
+        </div>
+        <div class="modal-body" id="iv-body"></div>
+        <div class="modal-foot" id="iv-actions"></div>
+    </div>
+</div>
+
+<!-- ======================= FEEDBACK FORM MODAL ======================= -->
+<div class="layer" id="feedback-modal" aria-hidden="true">
+    <div class="modal modal-lg" role="dialog" aria-modal="true" aria-labelledby="fb-title">
+        <div class="modal-head">
+            <div class="fb-head">
+                <span class="avatar avatar-lg" id="fb-avatar">C</span>
+                <div>
+                    <span class="kicker" id="fb-kicker">New feedback</span>
+                    <h2 id="fb-title">Candidate</h2>
+                    <p id="fb-subtitle"></p>
+                </div>
+            </div>
+            <button class="icon-btn" type="button" data-close aria-label="Close"><i class="fa-solid fa-xmark"></i></button>
+        </div>
+        <form id="fb-form" novalidate>
+            <div class="modal-body">
+                <fieldset>
+                    <legend>Overall rating <em style="color:var(--red);font-style:normal">*</em></legend>
+                    <div class="rating-field">
+                        <div class="star-input" id="fb-stars" role="radiogroup" aria-label="Rating from 1 to 5">
+                            <input type="radio" name="fb-rating" id="fb-star-1" value="1">
+                            <label for="fb-star-1" data-value="1" title="Poor"><i class="fa-solid fa-star"></i><span class="visually-hidden">1 – Poor</span></label>
+                            <input type="radio" name="fb-rating" id="fb-star-2" value="2">
+                            <label for="fb-star-2" data-value="2" title="Below average"><i class="fa-solid fa-star"></i><span class="visually-hidden">2 – Below average</span></label>
+                            <input type="radio" name="fb-rating" id="fb-star-3" value="3">
+                            <label for="fb-star-3" data-value="3" title="Average"><i class="fa-solid fa-star"></i><span class="visually-hidden">3 – Average</span></label>
+                            <input type="radio" name="fb-rating" id="fb-star-4" value="4">
+                            <label for="fb-star-4" data-value="4" title="Good"><i class="fa-solid fa-star"></i><span class="visually-hidden">4 – Good</span></label>
+                            <input type="radio" name="fb-rating" id="fb-star-5" value="5">
+                            <label for="fb-star-5" data-value="5" title="Excellent"><i class="fa-solid fa-star"></i><span class="visually-hidden">5 – Excellent</span></label>
+                        </div>
+                        <span class="rating-text" id="fb-rating-text">Tap a star to rate</span>
+                    </div>
+                </fieldset>
+
+                <fieldset>
+                    <legend>Assessment</legend>
+                    <div class="form-grid">
+                        <label class="field">
+                            <span>Technical skills</span>
+                            <textarea id="fb-technical" rows="3" maxlength="2000" placeholder="Problem solving, knowledge of the stack, code quality…"></textarea>
+                        </label>
+                        <label class="field">
+                            <span>Communication skills</span>
+                            <textarea id="fb-communication" rows="3" maxlength="2000" placeholder="Clarity, listening, attitude, teamwork…"></textarea>
+                        </label>
+                        <label class="field full">
+                            <span>Comments</span>
+                            <textarea id="fb-comments" rows="4" maxlength="4000" placeholder="Overall impression, strengths and concerns…"></textarea>
+                        </label>
+                    </div>
+                </fieldset>
+
+                <fieldset>
+                    <legend>Your recommendation</legend>
+                    <div class="choice-row">
+                        <label class="choice good">
+                            <input type="radio" name="fb-recommendation" value="RECOMMEND">
+                            <span><i class="fa-solid fa-thumbs-up"></i> Recommend</span>
+                        </label>
+                        <label class="choice bad">
+                            <input type="radio" name="fb-recommendation" value="NOT_RECOMMEND">
+                            <span><i class="fa-solid fa-thumbs-down"></i> Not recommend</span>
+                        </label>
+                    </div>
+                </fieldset>
+
+                <div class="fb-dates" id="fb-dates" hidden></div>
+                <div class="form-error" id="fb-error" role="alert" hidden></div>
+            </div>
+            <div class="modal-foot">
+                <button type="button" class="btn btn-danger-soft" id="fb-delete" hidden><i class="fa-solid fa-trash"></i> Delete</button>
+                <span class="foot-spacer"></span>
+                <button type="button" class="btn btn-light" data-close>Close</button>
+                <button type="button" class="btn btn-soft" id="fb-edit" hidden><i class="fa-solid fa-pen"></i> Edit</button>
+                <button type="submit" class="btn btn-primary" id="fb-submit"><i class="fa-solid fa-paper-plane"></i> Submit feedback</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<!-- ======================= ALL NOTIFICATIONS ======================= -->
+<div class="layer" id="all-notifications-modal" aria-hidden="true">
+    <div class="modal modal-lg modal-tall" role="dialog" aria-modal="true" aria-labelledby="all-notif-title">
+        <div class="modal-head">
+            <div>
+                <span class="kicker">Inbox</span>
+                <h2 id="all-notif-title">All notifications</h2>
+            </div>
+            <div class="head-actions">
+                <button class="btn btn-soft btn-sm" id="modal-mark-all" type="button"><i class="fa-solid fa-check-double"></i><span> Mark all read</span></button>
+                <button class="icon-btn" type="button" data-close aria-label="Close"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+        </div>
+        <div class="segmented" id="notif-segmented" role="tablist">
+            <button type="button" data-filter="all" class="is-active">All<span class="seg-count">0</span></button>
+            <button type="button" data-filter="unread">Unread<span class="seg-count">0</span></button>
+            <button type="button" data-filter="read">Read<span class="seg-count">0</span></button>
+        </div>
+        <div class="modal-body notif-full-list" id="all-notifications-list"></div>
+    </div>
+</div>
+
+<!-- ======================= CONFIRM DIALOG ======================= -->
+<div class="layer layer-top" id="confirm-modal" aria-hidden="true">
+    <div class="modal modal-sm" role="alertdialog" aria-modal="true" aria-labelledby="confirm-title" aria-describedby="confirm-message">
+        <div class="confirm-body">
+            <span class="confirm-icon"><i class="fa-solid fa-triangle-exclamation"></i></span>
+            <h2 id="confirm-title">Are you sure?</h2>
+            <p id="confirm-message"></p>
+        </div>
+        <div class="modal-foot">
+            <button type="button" class="btn btn-light" data-close>Cancel</button>
+            <button type="button" class="btn btn-danger" id="confirm-ok">Confirm</button>
+        </div>
+    </div>
+</div>
+
+<div class="toast-stack" id="toast-container" aria-live="polite"></div>
+
+<script src="js/validators.js"></script>
+
+<script src="js/interviewer-common.js"></script>
+<script src="js/interviewer-interviews.js"></script>
+</body>
+</html>

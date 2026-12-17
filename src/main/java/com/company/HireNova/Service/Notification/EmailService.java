@@ -315,7 +315,33 @@ public class EmailService {
     }
 
     /** Sends one email with an HTML version and a plain-text version. */
+    @org.springframework.beans.factory.annotation.Value("${BREVO_API_KEY:}")
+    private String brevoKey;
+
+    @org.springframework.beans.factory.annotation.Value("${MAIL_USERNAME:}")
+    private String senderAddress;
+
     private void send(String to, String subject, String html, String plainText) {
+        if (!brevoKey.isBlank()) {
+            var factory = new org.springframework.http.client.SimpleClientHttpRequestFactory();
+            factory.setConnectTimeout(5000);
+            factory.setReadTimeout(10000);
+            try {
+                org.springframework.web.client.RestClient.builder().requestFactory(factory).build()
+                    .post().uri("https://api.brevo.com/v3/smtp/email")
+                    .header("api-key", brevoKey)
+                    .contentType(org.springframework.http.MediaType.APPLICATION_JSON)
+                    .body(java.util.Map.of(
+                        "sender", java.util.Map.of("email", senderAddress, "name", "HireNova"),
+                        "to", List.of(java.util.Map.of("email", to)),
+                        "subject", subject, "htmlContent", html, "textContent", plainText))
+                    .retrieve().toBodilessEntity();
+            } catch (org.springframework.web.client.RestClientException ex) {
+                throw new IllegalStateException("Email delivery failed. Check the provider settings.");
+            }
+            return;
+        }
+
 
         MimeMessage message = mailSender.createMimeMessage();
 

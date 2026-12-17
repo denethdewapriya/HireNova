@@ -1,0 +1,71 @@
+/* =====================================================
+   HIRENOVA — RO RECRUITMENT REQUESTS
+   Page styles. Shared theme lives in ro-common.css
+   ===================================================== */
+
+.request-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+    gap: 16px;
+}
+.request-grid > .empty-state { grid-column: 1 / -1; padding: 48px 16px; }
+
+.req-card {
+    display: flex; flex-direction: column; gap: 14px;
+    padding: 18px;
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    background: var(--surface);
+    transition: border-color .2s, box-shadow .2s, transform .2s;
+    min-width: 0;
+}
+.req-card:hover { border-color: #d9dde5; box-shadow: 0 10px 28px rgba(16, 24, 40, .07); transform: translateY(-2px); }
+.req-card.is-closed { background: var(--surface-2); }
+.req-card.is-closed .req-title h3 { color: var(--text-2); }
+.req-card.is-skeleton { gap: 10px; }
+.req-card.is-skeleton .skel-line {
+    background: linear-gradient(90deg, #eef0f4 25%, #f7f8fa 50%, #eef0f4 75%);
+    background-size: 200% 100%; animation: shimmer 1.3s linear infinite;
+}
+
+.req-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; }
+.req-title { min-width: 0; }
+.req-title h3 {
+    font-size: 16px; font-weight: 700; letter-spacing: -.01em;
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+.req-id { font-size: 12px; color: var(--muted); }
+
+.req-meta { display: flex; flex-wrap: wrap; gap: 6px 14px; }
+.req-meta span { display: inline-flex; align-items: center; gap: 6px; font-size: 12.5px; color: var(--text-2); }
+.req-meta i { color: var(--muted); font-size: 12px; width: 13px; text-align: center; }
+
+.req-desc {
+    font-size: 13px; color: var(--text-2); line-height: 1.55;
+    display: -webkit-box;  -webkit-box-orient: vertical; overflow: hidden;
+    min-height: calc(13px * 1.55 * 2);
+}
+
+.req-foot {
+    display: flex; align-items: center; justify-content: space-between; gap: 10px;
+    padding-top: 14px; margin-top: auto;
+    border-top: 1px solid var(--border-2);
+}
+.req-foot-left { min-width: 0; }
+.req-actions { display: flex; align-items: center; gap: 6px; }
+
+
+
+.req-company { display: flex; align-items: center; gap: 10px; min-width: 0; }
+.req-company .avatar { width: 38px; height: 38px; border-radius: 11px; font-size: 13px; }
+.req-card.is-pending { border-color: #f3dfb1; background: linear-gradient(180deg, #fffcf4, #fff 45%); }
+.req-card .chips { margin-top: -2px; }
+.req-foot .link-btn { font-size: 12.5px; }
+
+.chips-lg .chip { max-width: none; font-size: 12.5px; padding: 5px 11px; }
+
+@media (max-width: 560px) {
+    .request-grid { grid-template-columns: minmax(0, 1fr); }
+    .req-foot { flex-wrap: wrap; }
+    .req-actions { margin-left: auto; }
+}
